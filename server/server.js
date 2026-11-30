@@ -20,13 +20,22 @@ const certRoute = require('./routes/certification.js');
 const projRoute = require('./routes/projects.js');
 const msgRoute = require('./routes/messages.js');
 const skillRoute = require('./routes/skills.js');
+const authRoute = require('./routes/auth.js');
+const { requireAuthForMethods } = require('./middleware/auth.js');
+const { validateAdminEnv } = require('./config/env.js');
 
-app.use('/api/about', aboutRoute);
-app.use('/api/education', eduRoute);
-app.use('/api/certifications', certRoute);
-app.use('/api/projects', projRoute);
-app.use('/api/messages', msgRoute);
-app.use('/api/skills', skillRoute);
+// Admin methods on content routes require a Bearer token; GETs stay public.
+const ADMIN_METHODS = ['POST', 'PUT', 'PATCH', 'DELETE'];
+
+app.use('/api/about', requireAuthForMethods(ADMIN_METHODS), aboutRoute);
+app.use('/api/education', requireAuthForMethods(ADMIN_METHODS), eduRoute);
+app.use('/api/certifications', requireAuthForMethods(ADMIN_METHODS), certRoute);
+app.use('/api/projects', requireAuthForMethods(ADMIN_METHODS), projRoute);
+app.use('/api/skills', requireAuthForMethods(ADMIN_METHODS), skillRoute);
+// Messages: reading/moderating is admin-only; submitting via the contact form stays public.
+// PUT /:id is protected too (full message rewrite is an admin action).
+app.use('/api/messages', requireAuthForMethods(['GET', 'PATCH', 'PUT', 'DELETE']), msgRoute);
+app.use('/api/auth', authRoute);
 
 app.get('/api/health', (req, res) => {
   res.status(200).json({ status: 'ok' });
@@ -49,6 +58,11 @@ app.use((err, req, res, next) => {
 const PORT = process.env.PORT || 3000;
 
 if (require.main === module) {
+  const envProblems = validateAdminEnv();
+  if (envProblems.length > 0) {
+    console.error('Server cannot start:', envProblems.join('; '));
+    process.exit(1);
+  }
   connectDB();
   app.listen(PORT, () => console.log(`Server started at port: ${PORT}`));
 }
