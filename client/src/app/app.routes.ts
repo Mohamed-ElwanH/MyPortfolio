@@ -13,7 +13,6 @@ import { Projects } from './admin/projects/projects';
 import { Education } from './admin/education/education';
 import { Dashboard } from './admin/dashboard/dashboard';
 import { Login } from './admin/login/login';
-import { NotFound } from './not-found/not-found';
 import { authGuard } from './core/guards/auth-guard';
 
 export const routes: Routes = [
