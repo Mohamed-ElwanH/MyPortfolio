@@ -49,11 +49,11 @@
     <input
       type="email"
       id="ab-email"
-      formControlName="publicEmail"
+      formControlName="email"
       placeholder="hello@janedoe.dev"
     />
-    <div class="msg" *ngIf="form.get('publicEmail')?.touched && form.get('publicEmail')?.invalid">
-      <p *ngIf="form.get('publicEmail')?.errors?.['required']">Public email is required</p>
+    <div class="msg" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+      <p *ngIf="form.get('email')?.errors?.['required']">Public email is required</p>
     </div>
   </div>
 

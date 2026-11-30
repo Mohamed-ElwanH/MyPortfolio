@@ -7,6 +7,6 @@ export interface IAboutAPI{
     shortBio:string;
     longBio:string;
     githubURL:string;
-    linkedinURL:string;
+    linkedInURL:string;
 
 }

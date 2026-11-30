@@ -1,6 +1,6 @@
 export interface IEducationAPI{
     degree:string,
-    shcool:string,
+    school:string,
     date:string,
     desc:string
 
