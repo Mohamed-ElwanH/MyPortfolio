@@ -1,20 +1,46 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { IProjectsAPI } from '../models/projects.models';
+import { Observable } from 'rxjs';
+import {
+  IProjectsAPI,
+  ProjectsCreate,
+  ProjectsUpdate,
+} from '../models/projects.models';
 import { environment } from '../../../environments/environment';
+
 @Injectable({ providedIn: 'root' })
-
-
 export class ProjectsService {
   constructor(private _http: HttpClient) {}
+
   private apiURL = `${environment.apiUrl}/projects`;
-  getInfo() {
+
+  getInfo(): Observable<IProjectsAPI[]> {
     return this._http.get<IProjectsAPI[]>(this.apiURL);
   }
-  addInfo(projData: Partial<IProjectsAPI[]>) {
-    return this._http.put(this.apiURL, projData);
+
+  getOne(id: string): Observable<IProjectsAPI> {
+    return this._http.get<IProjectsAPI>(`${this.apiURL}/${id}`);
   }
-  removeInfo(id: string) {
-    return this._http.delete(`${this.apiURL}/${id}`);
+
+  create(data: ProjectsCreate): Observable<IProjectsAPI> {
+    return this._http.post<IProjectsAPI>(this.apiURL, data);
+  }
+
+  update(id: string, data: ProjectsUpdate): Observable<IProjectsAPI> {
+    return this._http.put<IProjectsAPI>(`${this.apiURL}/${id}`, data);
+  }
+
+  remove(id: string): Observable<IProjectsAPI> {
+    return this._http.delete<IProjectsAPI>(`${this.apiURL}/${id}`);
+  }
+
+  // PUT /projects -> deletes every existing project, then inserts the given ones.
+  replaceAll(data: IProjectsAPI[]): Observable<IProjectsAPI[]> {
+    return this._http.put<IProjectsAPI[]>(this.apiURL, data);
+  }
+
+  // Still called by the admin Projects form; use replaceAll() in new code.
+  addInfo(projData: IProjectsAPI[]): Observable<IProjectsAPI[]> {
+    return this.replaceAll(projData);
   }
 }

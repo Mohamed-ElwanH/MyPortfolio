@@ -1,4 +1,5 @@
 export interface IAboutAPI{
+    _id?:string;
     fullName:string;
     title:string;
     location:string;
@@ -10,3 +11,6 @@ export interface IAboutAPI{
     linkedInURL:string;
 
 }
+
+// Body accepted by PATCH /about: any subset of the fields, never _id.
+export type AboutUpdate = Partial<Omit<IAboutAPI, '_id'>>;
