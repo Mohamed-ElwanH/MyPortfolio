@@ -1,11 +1,12 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, Service } from '@angular/core';
 import { IEducationAPI } from '../models/education.model';
+import { environment } from '../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class EducationService {
   constructor(private _http: HttpClient) {}
-  private apiURL = 'http://localhost:3000/api/education';
+  private apiURL = `${environment.apiUrl}/education`;
   getInfo() {
     return this._http.get<IEducationAPI[]>(this.apiURL);
   }

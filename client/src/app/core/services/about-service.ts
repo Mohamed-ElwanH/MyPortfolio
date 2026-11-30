@@ -1,11 +1,12 @@
 import { HttpClient } from '@angular/common/http';
 import { IAboutAPI } from '../models/about.model';
 import { Injectable } from '@angular/core';
+import { environment } from '../../../environments/environment';
 @Injectable({ providedIn: 'root' })
 export class AboutService {
   constructor(private _http: HttpClient) {}
 
-  private apiURL = 'http://localhost:3000/api/about';
+  private apiURL = `${environment.apiUrl}/about`;
   getInfo() {
     return this._http.get<IAboutAPI>(this.apiURL);
   }
