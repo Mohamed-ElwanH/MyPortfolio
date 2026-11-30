@@ -4,31 +4,39 @@ const router = express.Router();
 const About = aboutSchema;
 const multer = require('multer');
 const upload = multer();
+const { sendError, sendNotFound, pickFields } = require('../utils/errors.js');
+
+const ABOUT_FIELDS = [
+  'fullName', 'title', 'location', 'availability', 'email',
+  'shortBio', 'longBio', 'githubURL', 'linkedInURL',
+];
 
 router.patch('/', upload.none(), async (req, res) => {
   try {
-    const about = await About.findByIdAndUpdate('singleton', req.body, {
+    const payload = pickFields(req.body, ABOUT_FIELDS);
+    if (Object.keys(payload).length === 0) {
+      return res.status(400).json({ error: 'No fields to update' });
+    }
+    const about = await About.findByIdAndUpdate('singleton', payload, {
       new: true,
       upsert: true,
       runValidators: true,
     });
     res.json(about);
   } catch (err) {
-    res.status(400).json({ error: 'Failed to update about info', details: err.message });
+    sendError(res, err);
   }
 });
 
-router.get('/', async (req, res)=>{
-    try {
+router.get('/', async (req, res) => {
+  try {
     const about = await About.findById('singleton');
-
     if (!about) {
-      return res.status(404).json({ error: 'About info has not been set up yet' });
+      return sendNotFound(res, 'About info has not been set up yet');
     }
-
     res.json(about);
   } catch (err) {
-    res.status(500).json({ error: 'Failed to fetch about info', details: err.message });
+    sendError(res, err);
   }
 });
 

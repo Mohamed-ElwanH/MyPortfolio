@@ -31,3 +31,5 @@ build/
 
 # Uploaded files (if project/portrait images get saved locally instead of a cloud bucket)
 uploads/
+
+fix*.diff
