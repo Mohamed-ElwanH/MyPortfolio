@@ -1,19 +1,41 @@
 <section class="container">
   <div class="projects-grid" id="projects-grid">
-    <article class="project-card" *ngFor="let project of projectsData; let i = index" [attr.data-project-id]="i + 1">
+    <article class="project-card" *ngFor="let project of projects; let i = index" [attr.data-project-id]="i + 1">
       <div class="project-card__media">
-        <img [src]="project.img" [alt]="'Screenshot of ' + project.title" />
+        <img 
+          *ngIf="!isImageFailed(project._id)"
+          [src]="project.img" 
+          [alt]="project.title"
+          loading="lazy"
+          (error)="markImageFailed(project._id)"
+        />
+        <div 
+          *ngIf="isImageFailed(project._id)"
+          class="project-card__media-placeholder"
+        ></div>
       </div>
       <div class="project-card__body">
         <p class="project-card__meta">{{ project.meta }}</p>
         <h3 class="project-card__title">{{ project.title }}</h3>
         <p class="project-card__desc">{{ project.desc }}</p>
         <ul class="tag-list">
-          <li class="tag" *ngFor="let tag of project.tags.split(',')">{{ tag.trim() }}</li>
+          <li class="tag" *ngFor="let tag of getTags(project)">
+            {{ tag }}
+          </li>
         </ul>
         <div class="project-card__links">
-          <a [href]="project.liveLink" class="link-arrow">Live site</a>
-          <a [href]="project.repoLink" class="link-arrow">Source code</a>
+          <a 
+            *ngIf="isValidUrl(project.liveLink)" 
+            [href]="project.liveLink" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="link-arrow">Live site</a>
+          <a 
+            *ngIf="isValidUrl(project.repoLink)" 
+            [href]="project.repoLink" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="link-arrow">Source code</a>
         </div>
       </div>
     </article>
