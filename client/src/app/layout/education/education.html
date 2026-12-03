@@ -1,2 +1,16 @@
 <app-header></app-header>
-<app-education-timeline [eduData]="eduData"></app-education-timeline>
+
+<section class="container">
+  @if (loading()) {
+    <p class="loading-text" role="status">Loading education...</p>
+  } @else if (error()) {
+    <div class="error-state" role="alert">
+      <p>{{ error() }}</p>
+      <button class="btn btn--ghost btn--small" (click)="retry()">Retry</button>
+    </div>
+  } @else if (education().length === 0) {
+    <p class="empty-state">No education entries yet.</p>
+  } @else {
+    <app-education-timeline [eduData]="education()"></app-education-timeline>
+  }
+</section>
