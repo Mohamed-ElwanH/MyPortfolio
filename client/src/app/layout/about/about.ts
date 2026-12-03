@@ -1,4 +1,5 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { HeroSection } from './hero-section/hero-section';
 import { ContactForm } from './contact-form/contact-form';
 import { IAboutAPI } from '../../core/models/about.model';
@@ -11,21 +12,34 @@ import { AboutService } from '../../core/services/about-service';
   styleUrl: './about.css',
 })
 export class About implements OnInit {
-  aboutData: IAboutAPI | null = null;
+  private _aboutService = inject(AboutService);
+  private destroyRef = inject(DestroyRef);
 
-  constructor(
-    private _aboutService: AboutService,
-    private _cdr: ChangeDetectorRef,
-  ) {}
+  readonly aboutData = signal<IAboutAPI | null>(null);
+  readonly loading = signal(true);
+  readonly error = signal<string | null>(null);
 
   ngOnInit(): void {
-    this._aboutService.getInfo().subscribe({
-      next: (data) => {
-        this.aboutData = data;
-        this._cdr.detectChanges();
+    this.loadAbout();
+  }
+
+  retry(): void {
+    this.loadAbout();
+  }
+
+  private loadAbout(): void {
+    this.loading.set(true);
+    this.error.set(null);
+
+    this._aboutService.getInfo().pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: (data: IAboutAPI) => {
+        this.aboutData.set(data);
+        this.loading.set(false);
       },
       error: (e) => {
-        console.log(e);
+        const errorMsg = e?.error?.error || 'Failed to load profile. Please try again.';
+        this.error.set(errorMsg);
+        this.loading.set(false);
       },
     });
   }

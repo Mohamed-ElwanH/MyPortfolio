@@ -1,7 +1,18 @@
 <main>
-  <app-hero-section [aboutData]="aboutData"></app-hero-section>
+  @if (loading()) {
+    <section class="container">
+      <p class="loading-text" role="status">Loading profile...</p>
+    </section>
+  } @else if (error()) {
+    <section class="container">
+      <div class="error-state" role="alert">
+        <p>{{ error() }}</p>
+        <button class="btn btn--ghost btn--small" (click)="retry()">Retry</button>
+      </div>
+    </section>
+  } @else {
+    <app-hero-section [aboutData]="aboutData()"></app-hero-section>
+  }
 
-
-
-  <app-contact-form [aboutData]="aboutData"></app-contact-form>
+  <app-contact-form [aboutData]="aboutData()"></app-contact-form>
 </main>
