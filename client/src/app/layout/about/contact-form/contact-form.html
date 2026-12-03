@@ -10,11 +10,23 @@
           </p>
           <div class="contact__direct">
             <span class="meta-label">Email me directly</span>
-            <a [href]="aboutData?.email" data-field="contact-email">{{aboutData?.email}}</a>
+            @if (aboutData?.email) {
+              <a [href]="'mailto:' + aboutData!.email" data-field="contact-email">{{ aboutData!.email }}</a>
+            }
           </div>
           <ul class="contact__social">
-            <li><a [href]="aboutData?.githubURL" data-field="social-github">GitHub</a></li>
-            <li><a [href]="aboutData?.linkedInURL" data-field="social-linkedin">LinkedIn</a></li>
+            @if (isHttpUrl(aboutData?.githubURL)) {
+              <li>
+                <a [href]="aboutData!.githubURL" target="_blank" rel="noopener noreferrer"
+                  data-field="social-github">GitHub</a>
+              </li>
+            }
+            @if (isHttpUrl(aboutData?.linkedInURL)) {
+              <li>
+                <a [href]="aboutData!.linkedInURL" target="_blank" rel="noopener noreferrer"
+                  data-field="social-linkedin">LinkedIn</a>
+              </li>
+            }
           </ul>
         </div>
 
@@ -25,21 +37,43 @@
           admin.html's "Messages" view. Use #contact-form-status to show
           a success or error message (is-success / is-error classes provided).
         -->
-        <form class="contact-form" id="contact-form" novalidate>
+        <form class="contact-form" id="contact-form" novalidate [formGroup]="form" (ngSubmit)="submit()">
           <div class="form-row">
             <label for="cf-name">Name</label>
-            <input type="text" id="cf-name" name="name" autocomplete="name" required />
+            <input type="text" id="cf-name" name="name" autocomplete="name" required formControlName="name" />
+            @if (form.controls.name.invalid && form.controls.name.touched) {
+              <div class="msg">
+                @if (form.controls.name.errors?.['required']) { <p>Name is required.</p> }
+                @if (form.controls.name.errors?.['maxlength']) { <p>Name must be 100 characters or fewer.</p> }
+              </div>
+            }
           </div>
           <div class="form-row">
             <label for="cf-email">Your email</label>
-            <input type="email" id="cf-email" name="email" autocomplete="email" required />
+            <input type="email" id="cf-email" name="email" autocomplete="email" required formControlName="email" />
+            @if (form.controls.email.invalid && form.controls.email.touched) {
+              <div class="msg">
+                @if (form.controls.email.errors?.['required']) { <p>Your email is required.</p> }
+                @if (form.controls.email.errors?.['pattern']) { <p>Please enter a valid email address.</p> }
+              </div>
+            }
           </div>
           <div class="form-row">
             <label for="cf-message">Message</label>
-            <textarea id="cf-message" name="message" rows="5" required></textarea>
+            <textarea id="cf-message" name="message" rows="5" required formControlName="message"></textarea>
+            @if (form.controls.message.invalid && form.controls.message.touched) {
+              <div class="msg">
+                @if (form.controls.message.errors?.['required']) { <p>Message is required.</p> }
+                @if (form.controls.message.errors?.['maxlength']) { <p>Message must be 2000 characters or fewer.</p> }
+              </div>
+            }
           </div>
-          <button type="submit" class="btn btn--primary btn--block">Send message</button>
-          <p class="form-status" id="contact-form-status" role="status" aria-live="polite"></p>
+          <button type="submit" class="btn btn--primary btn--block" [disabled]="submitting()">
+            {{ submitting() ? 'Sending...' : 'Send message' }}
+          </button>
+          <p class="form-status" id="contact-form-status" role="status" aria-live="polite"
+            [class.is-success]="status()?.type === 'success'"
+            [class.is-error]="status()?.type === 'error'">{{ status()?.text }}</p>
         </form>
       </div>
     </section>
