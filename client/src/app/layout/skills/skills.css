@@ -1,0 +1,40 @@
+.loading-text,
+.empty-state {
+  color: var(--text-muted);
+}
+
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  color: var(--danger);
+}
+
+.skill-group + .skill-group {
+  margin-top: var(--sp-6);
+}
+
+.group-heading {
+  margin-bottom: var(--sp-3);
+}
+
+.skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.skill-chip {
+  padding: var(--sp-1) var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  font-size: 0.88rem;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.skill-chip:hover {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+}

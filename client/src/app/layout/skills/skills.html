@@ -1,1 +1,33 @@
-<p>skills works!</p>
+<section class="page-header">
+  <div class="container">
+    <p class="eyebrow">Skills</p>
+    <h1>What I work with</h1>
+    <p>The languages, frameworks, and tools I use day to day.</p>
+  </div>
+</section>
+
+<section class="container">
+  @if (loading()) {
+    <p class="loading-text" role="status">Loading skills...</p>
+  } @else if (error()) {
+    <div class="error-state" role="alert">
+      <p>{{ error() }}</p>
+      <button class="btn btn--ghost btn--small" (click)="retry()">Retry</button>
+    </div>
+  } @else if (categories().length === 0) {
+    <p class="empty-state">No skills yet.</p>
+  } @else {
+    <div class="skills-groups">
+      @for (group of categories(); track group.category) {
+        <section class="skill-group">
+          <h3 class="group-heading">{{ group.category }}</h3>
+          <ul class="skill-chips">
+            @for (skill of group.skills; track skill._id) {
+              <li class="skill-chip">{{ skill.skillName }}</li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
+  }
+</section>
