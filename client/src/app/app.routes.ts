@@ -25,7 +25,7 @@ export const routes: Routes = [
         { path: 'education', component: educationLayout },
     ]},
     { path: 'admin/login', component: Login },
-    { path: 'admin', component: Admin, canActivate: [authGuard], children: [
+    { path: 'admin', component: Admin, canActivate: [authGuard], canActivateChild: [authGuard], children: [
         { path: '', redirectTo: 'home-admin', pathMatch: 'full' },
         { path: 'home-admin', component: Home },
         { path: 'about-admin', component: About },
