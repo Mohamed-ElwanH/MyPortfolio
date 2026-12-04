@@ -1,90 +1,125 @@
-<form class="education-form" (ngSubmit)="onSubmit()" [formGroup]="form">
-  <div class="education-form__header">
-    <h2>Education</h2>
-    <button type="button" class="btn btn--ghost btn--small" (click)="addEntry()">
-      + Add degree
-    </button>
+@if (loading()) {
+  <p class="loading-text" role="status">Loading education...</p>
+} @else if (loadError(); as loadMsg) {
+  <div class="error-state" role="alert">
+    <p>{{ loadMsg }}</p>
+    <button type="button" class="btn btn--ghost btn--small" (click)="retry()">Retry</button>
   </div>
-
-  <div formArrayName="degrees" class="entry-list">
-    <div class="entry" *ngFor="let degree of degrees.controls; let i = index" [formGroupName]="i">
-      <div class="entry__top">
-        <span class="entry__tag">Entry #{{ i + 1 }}</span>
-        <button
-          type="button"
-          class="btn btn--danger btn--small"
-          (click)="removeEntry(i)"
-          [disabled]="degrees.length === 1"
-        >
-          Remove
-        </button>
-      </div>
-
-      <div class="entry__fields">
-        <div class="form-group">
-          <label [for]="'ed-degree-' + i">Degree</label>
-          <input
-            type="text"
-            [id]="'ed-degree-' + i"
-            formControlName="degree"
-            placeholder="B.Sc. in Computer Science"
-          />
-          <div class="msg" *ngIf="degree.get('degree')?.touched && degree.get('degree')?.invalid">
-            <p *ngIf="degree.get('degree')?.errors?.['required']">Degree is required</p>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label [for]="'ed-school-' + i">School</label>
-          <input
-            type="text"
-            [id]="'ed-school-' + i"
-            formControlName="school"
-            placeholder="University of Technology"
-          />
-          <div class="msg" *ngIf="degree.get('school')?.touched && degree.get('school')?.invalid">
-            <p *ngIf="degree.get('school')?.errors?.['required']">School is required</p>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label [for]="'ed-date-' + i">Dates</label>
-          <input
-            type="text"
-            [id]="'ed-date-' + i"
-            formControlName="date"
-            placeholder="2022 — 2026"
-          />
-          <div class="msg" *ngIf="degree.get('date')?.touched && degree.get('date')?.invalid">
-            <p *ngIf="degree.get('date')?.errors?.['required']">Date is required</p>
-          </div>
-        </div>
-
-        <div class="form-group form-group--full">
-          <label [for]="'ed-desc-' + i">Description</label>
-          <textarea
-            [id]="'ed-desc-' + i"
-            formControlName="desc"
-            rows="3"
-            placeholder="Focused on distributed systems and human-computer interaction..."
-          ></textarea>
-          <div class="msg" *ngIf="degree.get('desc')?.touched && degree.get('desc')?.invalid">
-            <p *ngIf="degree.get('desc')?.errors?.['required']">Description is required</p>
-          </div>
-        </div>
-      </div>
+} @else {
+  <form class="education-form" (ngSubmit)="onSubmit()" [formGroup]="form" novalidate>
+    <div class="education-form__header">
+      <h2>Education</h2>
+      <button type="button" class="btn btn--ghost btn--small" (click)="addEntry()">
+        + Add degree
+      </button>
     </div>
 
-    <p class="empty-state" *ngIf="degrees.length === 0">
-      No education entries yet. Click "Add degree" to create one.
-    </p>
-  </div>
+    <div formArrayName="degrees" class="entry-list">
+      @for (degree of degrees.controls; track $index; let i = $index) {
+        <div class="entry" [formGroupName]="i">
+          <div class="entry__top">
+            <span class="entry__tag">Entry #{{ i + 1 }}</span>
+            <button
+              type="button"
+              class="btn btn--danger btn--small"
+              (click)="removeEntry(i)"
+              [disabled]="degrees.length === 1"
+            >
+              Remove
+            </button>
+          </div>
 
-  <div class="form-actions">
-    <button type="button" class="btn btn--ghost" (click)="form.reset()">Discard changes</button>
-    <button type="submit" class="btn btn--primary" [disabled]="form.invalid">Save changes</button>
-  </div>
+          <div class="entry__fields">
+            <div class="form-group">
+              <label [for]="'ed-degree-' + i">Degree</label>
+              <input
+                type="text"
+                [id]="'ed-degree-' + i"
+                formControlName="degree"
+                placeholder="B.Sc. in Computer Science"
+              />
+              @if (degree.get('degree')?.touched && degree.get('degree')?.invalid) {
+                <div class="msg">
+                  @if (degree.get('degree')?.errors?.['required']) {
+                    <p>Degree is required</p>
+                  }
+                </div>
+              }
+            </div>
 
-  <div *ngIf="status === 'Success'" class="success-msg">Changes saved successfully!</div>
-  <div *ngIf="status === 'Failed'" class="error-msg">Failed to save changes</div>
-</form>
+            <div class="form-group">
+              <label [for]="'ed-school-' + i">School</label>
+              <input
+                type="text"
+                [id]="'ed-school-' + i"
+                formControlName="school"
+                placeholder="University of Technology"
+              />
+              @if (degree.get('school')?.touched && degree.get('school')?.invalid) {
+                <div class="msg">
+                  @if (degree.get('school')?.errors?.['required']) {
+                    <p>School is required</p>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="form-group">
+              <label [for]="'ed-date-' + i">Dates</label>
+              <input
+                type="text"
+                [id]="'ed-date-' + i"
+                formControlName="date"
+                placeholder="2022 — 2026"
+              />
+              @if (degree.get('date')?.touched && degree.get('date')?.invalid) {
+                <div class="msg">
+                  @if (degree.get('date')?.errors?.['required']) {
+                    <p>Date is required</p>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="form-group form-group--full">
+              <label [for]="'ed-desc-' + i">Description</label>
+              <textarea
+                [id]="'ed-desc-' + i"
+                formControlName="desc"
+                rows="3"
+                placeholder="Focused on distributed systems and human-computer interaction..."
+              ></textarea>
+              @if (degree.get('desc')?.touched && degree.get('desc')?.invalid) {
+                <div class="msg">
+                  @if (degree.get('desc')?.errors?.['required']) {
+                    <p>Description is required</p>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      }
+
+      @if (degrees.length === 0) {
+        <p class="empty-state">No education entries yet. Click "Add degree" to create one.</p>
+      }
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn--ghost" (click)="discard()">Discard changes</button>
+      <button type="submit" class="btn btn--primary" [disabled]="saving()">
+        {{ saving() ? 'Saving...' : 'Save changes' }}
+      </button>
+    </div>
+
+    @if (saveStatus(); as s) {
+      <div
+        [class]="s.type === 'success' ? 'success-msg' : 'error-msg'"
+        [attr.role]="s.type === 'error' ? 'alert' : 'status'"
+      >
+        {{ s.text }}
+      </div>
+    }
+  </form>
+}
