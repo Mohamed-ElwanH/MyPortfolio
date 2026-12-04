@@ -1,62 +1,122 @@
-import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { FormArray, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { validate } from '@angular/forms/signals';
-import { UrlValidator } from '../../core/validators/url.validator';
+import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { AboutUpdate, IAboutAPI } from '../../core/models/about.model';
 import { AboutService } from '../../core/services/about-service';
+import { UrlValidator } from '../../core/validators/url.validator';
 
 @Component({
   selector: 'app-about',
-  imports: [ReactiveFormsModule, CommonModule],
+  imports: [ReactiveFormsModule],
   templateUrl: './about.html',
   styleUrl: './about.css',
 })
-export class About implements OnInit{
-  form!:FormGroup;
-  status = '';
-  constructor(private _aboutService: AboutService){}
+export class About implements OnInit {
+  private _aboutService = inject(AboutService);
+  private destroyRef = inject(DestroyRef);
+
+  readonly loading = signal(true);
+  readonly loadError = signal<string | null>(null);
+  readonly saving = signal(false);
+  readonly saveStatus = signal<{ type: 'success' | 'error'; text: string } | null>(null);
+
+  readonly form = new FormGroup({
+    fullName: new FormControl('', [Validators.required, Validators.minLength(6)]),
+    title: new FormControl('', [Validators.required]),
+    location: new FormControl('', [Validators.required]),
+    availability: new FormControl('', [Validators.required]),
+    email: new FormControl('', [Validators.required, Validators.email]),
+    shortBio: new FormControl('', [Validators.required]),
+    longBio: new FormControl('', [Validators.required]),
+    githubURL: new FormControl('', [Validators.required, UrlValidator.ValidUrl()]),
+    linkedInURL: new FormControl('', [Validators.required, UrlValidator.ValidUrl()]),
+  });
+
+  // Last known server state; discard() restores from this.
+  private loaded: IAboutAPI | null = null;
+
   ngOnInit(): void {
-    this.form= new FormGroup({
-      fullName:new FormControl('', [Validators.required, Validators.minLength(6)]),
-      title:new FormControl('', [Validators.required]),
-      location:new FormControl('', [Validators.required]),
-      availability:new FormControl('', [Validators.required]),
-      email:new FormControl('', [Validators.required, Validators.email]),
-      shortBio:new FormControl('', [Validators.required]),
-      longBio:new FormControl('', [Validators.required]),
-      githubURL:new FormControl('', [Validators.required,UrlValidator.ValidUrl()]),
-      linkedInURL:new FormControl('', [Validators.required,UrlValidator.ValidUrl()])
-
-    });
-    this._aboutService.getInfo().subscribe((data)=>{
-      if(data){
-        this.form.patchValue(data);
-      }
-    })
+    this.loadAbout();
   }
-  onSubmit(){
 
-    const payload = {
-  fullName: this.form.get('fullName')?.value,
-  title: this.form.get('title')?.value,
-  location: this.form.get('location')?.value,
-  availability: this.form.get('availability')?.value,
-  email: this.form.get('email')?.value,
-  shortBio: this.form.get('shortBio')?.value,
-  longBio: this.form.get('longBio')?.value,
-  githubURL: this.form.get('githubURL')?.value,
-  linkedInURL: this.form.get('linkedInURL')?.value,
-};
+  retry(): void {
+    this.loadAbout();
+  }
 
-this._aboutService.addInfo(payload).subscribe({
-      next: (data)=>{
-        this.status = 'Success';
-      },
-      error:err=>{
-        this.status = 'Failed';
-        console.log(err);
-      }
-    })
+  discard(): void {
+    if (this.loaded) {
+      this.form.patchValue(this.loaded);
+    } else {
+      this.form.reset();
+    }
+    this.saveStatus.set(null);
+  }
 
+  onSubmit(): void {
+    if (this.saving()) {
+      return;
+    }
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
+
+    this.saving.set(true);
+    this.saveStatus.set(null);
+
+    const raw = this.form.getRawValue() as Omit<IAboutAPI, '_id'>;
+    const payload: AboutUpdate = {
+      fullName: raw.fullName.trim(),
+      title: raw.title.trim(),
+      location: raw.location.trim(),
+      availability: raw.availability.trim(),
+      email: raw.email.trim(),
+      shortBio: raw.shortBio.trim(),
+      longBio: raw.longBio.trim(),
+      githubURL: raw.githubURL.trim(),
+      linkedInURL: raw.linkedInURL.trim(),
+    };
+
+    this._aboutService
+      .update(payload)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (data) => {
+          this.loaded = data;
+          this.form.patchValue(data);
+          this.saveStatus.set({ type: 'success', text: 'Changes saved.' });
+          this.saving.set(false);
+        },
+        error: (e) => {
+          this.saveStatus.set({
+            type: 'error',
+            text: e?.error?.error || 'Failed to save changes. Please try again.',
+          });
+          this.saving.set(false);
+        },
+      });
+  }
+
+  private loadAbout(): void {
+    this.loading.set(true);
+    this.loadError.set(null);
+
+    this._aboutService
+      .getInfo()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (data) => {
+          this.loaded = data ?? null;
+          if (this.loaded) {
+            this.form.patchValue(this.loaded);
+          }
+          this.loading.set(false);
+        },
+        error: (e) => {
+          const errorMsg = e?.error?.error || 'Failed to load profile. Please try again.';
+          this.loadError.set(errorMsg);
+          this.loading.set(false);
+        },
+      });
   }
 }

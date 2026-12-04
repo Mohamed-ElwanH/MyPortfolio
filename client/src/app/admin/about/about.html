@@ -1,122 +1,180 @@
-<form class="about-form" (ngSubmit)="onSubmit()" [formGroup]="form">
-  <div class="form-group">
-    <label for="ab-name">Full name</label>
-    <input type="text" id="ab-name" formControlName="fullName" placeholder="Jane Doe" />
-    <div class="msg" *ngIf="form.get('fullName')?.touched && form.get('fullName')?.invalid">
-      <p *ngIf="form.get('fullName')?.errors?.['required']">Full name is required</p>
-      <p *ngIf="form.get('fullName')?.errors?.['minlength']">
-        Full name must be longer than 6 characters
-      </p>
-    </div>
+@if (loading()) {
+  <p class="loading-text" role="status">Loading profile...</p>
+} @else if (loadError(); as loadMsg) {
+  <div class="error-state" role="alert">
+    <p>{{ loadMsg }}</p>
+    <button type="button" class="btn btn--ghost btn--small" (click)="retry()">Retry</button>
   </div>
-
-  <div class="form-group">
-    <label for="ab-title">Title / role</label>
-    <input type="text" id="ab-title" formControlName="title" placeholder="Software Engineer" />
-    <div class="msg" *ngIf="form.get('title')?.touched && form.get('title')?.invalid">
-      <p *ngIf="form.get('title')?.errors?.['required']">Title is required</p>
-    </div>
-  </div>
-
-  <div class="form-row-split">
+} @else {
+  <form class="about-form" (ngSubmit)="onSubmit()" [formGroup]="form" novalidate>
     <div class="form-group">
-      <label for="ab-location">Location</label>
-      <input type="text" id="ab-location" formControlName="location" placeholder="Cairo, Egypt" />
-      <div class="msg" *ngIf="form.get('location')?.touched && form.get('location')?.invalid">
-        <p *ngIf="form.get('location')?.errors?.['required']">Location is required</p>
+      <label for="ab-name">Full name</label>
+      <input type="text" id="ab-name" formControlName="fullName" placeholder="Jane Doe" />
+      @if (form.get('fullName')?.touched && form.get('fullName')?.invalid) {
+        <div class="msg">
+          @if (form.get('fullName')?.errors?.['required']) {
+            <p>Full name is required</p>
+          }
+          @if (form.get('fullName')?.errors?.['minlength']) {
+            <p>Full name must be longer than 6 characters</p>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="ab-title">Title / role</label>
+      <input type="text" id="ab-title" formControlName="title" placeholder="Software Engineer" />
+      @if (form.get('title')?.touched && form.get('title')?.invalid) {
+        <div class="msg">
+          @if (form.get('title')?.errors?.['required']) {
+            <p>Title is required</p>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="form-row-split">
+      <div class="form-group">
+        <label for="ab-location">Location</label>
+        <input type="text" id="ab-location" formControlName="location" placeholder="Cairo, Egypt" />
+        @if (form.get('location')?.touched && form.get('location')?.invalid) {
+          <div class="msg">
+            @if (form.get('location')?.errors?.['required']) {
+              <p>Location is required</p>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="ab-availability">Availability</label>
+        <input
+          type="text"
+          id="ab-availability"
+          formControlName="availability"
+          placeholder="Open to opportunities"
+        />
+        @if (form.get('availability')?.touched && form.get('availability')?.invalid) {
+          <div class="msg">
+            @if (form.get('availability')?.errors?.['required']) {
+              <p>Availability is required</p>
+            }
+          </div>
+        }
       </div>
     </div>
 
     <div class="form-group">
-      <label for="ab-availability">Availability</label>
+      <label for="ab-email">Public email</label>
       <input
-        type="text"
-        id="ab-availability"
-        formControlName="availability"
-        placeholder="Open to opportunities"
+        type="email"
+        id="ab-email"
+        formControlName="email"
+        placeholder="hello@janedoe.dev"
       />
+      @if (form.get('email')?.touched && form.get('email')?.invalid) {
+        <div class="msg">
+          @if (form.get('email')?.errors?.['required']) {
+            <p>Public email is required</p>
+          }
+          @if (form.get('email')?.errors?.['email']) {
+            <p>Enter a valid email address</p>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="ab-bio-short">Short bio (hero)</label>
+      <textarea
+        id="ab-bio-short"
+        formControlName="shortBio"
+        rows="3"
+        placeholder="A one or two sentence intro shown at the top of your About page."
+      ></textarea>
+      @if (form.get('shortBio')?.touched && form.get('shortBio')?.invalid) {
+        <div class="msg">
+          @if (form.get('shortBio')?.errors?.['required']) {
+            <p>Short bio is required</p>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="ab-bio-long">Long bio (about section)</label>
+      <textarea
+        id="ab-bio-long"
+        formControlName="longBio"
+        rows="6"
+        placeholder="A longer paragraph about your background, experience, and what you're looking for."
+      ></textarea>
+      @if (form.get('longBio')?.touched && form.get('longBio')?.invalid) {
+        <div class="msg">
+          @if (form.get('longBio')?.errors?.['required']) {
+            <p>Long bio is required</p>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="form-row-split">
+      <div class="form-group">
+        <label for="ab-github">GitHub URL</label>
+        <input
+          type="url"
+          id="ab-github"
+          formControlName="githubURL"
+          placeholder="https://github.com/janedoe"
+        />
+        @if (form.get('githubURL')?.touched && form.get('githubURL')?.invalid) {
+          <div class="msg">
+            @if (form.get('githubURL')?.errors?.['required']) {
+              <p>GitHub is required</p>
+            }
+            @if (form.get('githubURL')?.errors?.['invalidUrl']) {
+              <p>Enter a full URL starting with http:// or https://</p>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="ab-linkedin">LinkedIn URL</label>
+        <input
+          type="url"
+          id="ab-linkedin"
+          formControlName="linkedInURL"
+          placeholder="https://linkedin.com/in/janedoe"
+        />
+        @if (form.get('linkedInURL')?.touched && form.get('linkedInURL')?.invalid) {
+          <div class="msg">
+            @if (form.get('linkedInURL')?.errors?.['required']) {
+              <p>Linkedin is required</p>
+            }
+            @if (form.get('linkedInURL')?.errors?.['invalidUrl']) {
+              <p>Enter a full URL starting with http:// or https://</p>
+            }
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn--ghost" (click)="discard()">Discard changes</button>
+      <button type="submit" class="btn btn--primary" [disabled]="saving()">
+        {{ saving() ? 'Saving...' : 'Save changes' }}
+      </button>
+    </div>
+
+    @if (saveStatus(); as s) {
       <div
-        class="msg"
-        *ngIf="form.get('availability')?.touched && form.get('availability')?.invalid"
+        [class]="s.type === 'success' ? 'success-msg' : 'error-msg'"
+        [attr.role]="s.type === 'error' ? 'alert' : 'status'"
       >
-        <p *ngIf="form.get('availability')?.errors?.['required']">Availability is required</p>
+        {{ s.text }}
       </div>
-    </div>
-  </div>
-
-  <div class="form-group">
-    <label for="ab-email">Public email</label>
-    <input
-      type="email"
-      id="ab-email"
-      formControlName="email"
-      placeholder="hello@janedoe.dev"
-    />
-    <div class="msg" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
-      <p *ngIf="form.get('email')?.errors?.['required']">Public email is required</p>
-    </div>
-  </div>
-
-  <div class="form-group">
-    <label for="ab-bio-short">Short bio (hero)</label>
-    <textarea
-      id="ab-bio-short"
-      formControlName="shortBio"
-      rows="3"
-      placeholder="A one or two sentence intro shown at the top of your About page."
-    ></textarea>
-    <div class="msg" *ngIf="form.get('shortBio')?.touched && form.get('shortBio')?.invalid">
-      <p *ngIf="form.get('shortBio')?.errors?.['required']">Short bio is required</p>
-    </div>
-  </div>
-
-  <div class="form-group">
-    <label for="ab-bio-long">Long bio (about section)</label>
-    <textarea
-      id="ab-bio-long"
-      formControlName="longBio"
-      rows="6"
-      placeholder="A longer paragraph about your background, experience, and what you're looking for."
-    ></textarea>
-    <div class="msg" *ngIf="form.get('longBio')?.touched && form.get('longBio')?.invalid">
-      <p *ngIf="form.get('longBio')?.errors?.['required']">Long bio is required</p>
-    </div>
-  </div>
-
-  <div class="form-row-split">
-    <div class="form-group">
-      <label for="ab-github">GitHub URL</label>
-      <input
-        type="url"
-        id="ab-github"
-        formControlName="githubURL"
-        placeholder="https://github.com/janedoe"
-      />
-      <div class="msg" *ngIf="form.get('githubURL')?.touched && form.get('githubURL')?.invalid">
-        <p *ngIf="form.get('githubURL')?.errors?.['invalidUrl']">Invalid URL format</p>
-        <p *ngIf="form.get('githubURL')?.errors?.['required']">GitHub is required</p>
-      </div>
-    </div>
-
-    <div class="form-group">
-      <label for="ab-linkedin">LinkedIn URL</label>
-      <input
-        type="url"
-        id="ab-linkedin"
-        formControlName="linkedInURL"
-        placeholder="https://linkedin.com/in/janedoe"
-      />
-      <div class="msg" *ngIf="form.get('linkedInURL')?.touched && form.get('linkedInURL')?.invalid">
-        <p *ngIf="form.get('linkedInURL')?.errors?.['invalidUrl']">Invalid URL format</p>
-        <p *ngIf="form.get('linkedInURL')?.errors?.['required']">Linkedin is required</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="form-actions">
-    <button type="reset" class="btn btn--ghost" (click)="form.reset()">Discard changes</button>
-    <button type="submit" class="btn btn--primary" [disabled]="form.invalid">Save changes</button>
-  </div>
-  <div *ngIf="status === 'Success'" class="success-msg">Changes saved successfully!</div>
-  <div *ngIf="status === 'Failed'" class="error-msg">Failed to save changes</div>
-</form>
+    }
+  </form>
+}

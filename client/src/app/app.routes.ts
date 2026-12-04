@@ -6,7 +6,6 @@ import { Skills as skillsLayout} from './layout/skills/skills';
 import { Projects as projectsLayout } from './layout/projects/projects';
 import { Education as educationLayout } from './layout/education/education';
 import { Admin } from './admin/admin';
-import { Home } from './admin/home/home';
 import { About } from './admin/about/about';
 import { Skills } from './admin/skills/skills';
 import { Projects } from './admin/projects/projects';
@@ -26,8 +25,7 @@ export const routes: Routes = [
     ]},
     { path: 'admin/login', component: Login },
     { path: 'admin', component: Admin, canActivate: [authGuard], canActivateChild: [authGuard], children: [
-        { path: '', redirectTo: 'home-admin', pathMatch: 'full' },
-        { path: 'home-admin', component: Home },
+        { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
         { path: 'about-admin', component: About },
         { path: 'skills-admin', component: Skills },
         { path: 'projects-admin', component: Projects },
