@@ -1,5 +1,4 @@
 import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { IProjectsAPI } from '../../core/models/projects.models';
 import { ProjectsService } from '../../core/services/projects-service';
@@ -8,7 +7,7 @@ import { ProjectGrid } from './project-grid/project-grid';
 
 @Component({
   selector: 'app-layout-projects',
-  imports: [Header, ProjectGrid, CommonModule],
+  imports: [Header, ProjectGrid],
   templateUrl: './projects.html',
   styleUrl: './projects.css',
 })

@@ -1,26 +1,16 @@
 <app-header></app-header>
 
 <div class="projects-status">
-  <ng-container *ngIf="loading(); else projectsReady">
+  @if (loading()) {
     <p class="loading-text" role="status">Loading projects...</p>
-  </ng-container>
-  
-  <ng-template #projectsReady>
-    <ng-container *ngIf="error(); else showProjects">
-      <div class="error-state" role="alert">
-        <p>{{ error() }}</p>
-        <button class="btn btn--ghost btn--small" (click)="retry()">Retry</button>
-      </div>
-    </ng-container>
-    
-    <ng-template #showProjects>
-      <ng-container *ngIf="projects().length > 0; else emptyState">
-        <app-project-grid [projects]="projects()"></app-project-grid>
-      </ng-container>
-      
-      <ng-template #emptyState>
-        <p class="empty-state">No projects yet.</p>
-      </ng-template>
-    </ng-template>
-  </ng-template>
+  } @else if (error()) {
+    <div class="error-state" role="alert">
+      <p>{{ error() }}</p>
+      <button class="btn btn--ghost btn--small" (click)="retry()">Retry</button>
+    </div>
+  } @else if (projects().length > 0) {
+    <app-project-grid [projects]="projects()"></app-project-grid>
+  } @else {
+    <p class="empty-state">No projects yet.</p>
+  }
 </div>
