@@ -1,1 +1,142 @@
-<p>dashboard works!</p>
+<section class="admin-dashboard">
+  <div class="admin-view__header">
+    <div>
+      <p class="eyebrow">Admin</p>
+      <h1>Dashboard</h1>
+    </div>
+  </div>
+
+  @if (statsLoading()) {
+    <p class="loading-text" role="status">Loading stats...</p>
+  } @else if (statsError()) {
+    <div class="error-state" role="alert">
+      <p>{{ statsError() }}</p>
+      <button type="button" class="btn btn--ghost btn--small" (click)="retryStats()">Retry</button>
+    </div>
+  } @else {
+    <div class="stat-grid">
+      <div class="stat-card">
+        <p class="stat-card__label">Projects</p>
+        <p class="stat-card__value">{{ stats()?.projects }}</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-card__label">Skills</p>
+        <p class="stat-card__value">{{ stats()?.skills }}</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-card__label">Education</p>
+        <p class="stat-card__value">{{ stats()?.education }}</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-card__label">Unread messages</p>
+        <p class="stat-card__value accent">
+          {{ messagesLoading() || messagesError() ? '—' : unreadCount() }}
+        </p>
+      </div>
+    </div>
+  }
+
+  <section class="admin-panel" aria-labelledby="messages-title">
+    <div class="admin-panel__header">
+      <h2 id="messages-title" class="admin-panel__title">Messages</h2>
+      <div class="filter-group" role="group" aria-label="Filter messages">
+        <button
+          type="button"
+          class="btn btn--ghost btn--small"
+          [class.is-active]="filter() === 'all'"
+          [attr.aria-pressed]="filter() === 'all'"
+          (click)="setFilter('all')"
+        >
+          All
+        </button>
+        <button
+          type="button"
+          class="btn btn--ghost btn--small"
+          [class.is-active]="filter() === 'unread'"
+          [attr.aria-pressed]="filter() === 'unread'"
+          (click)="setFilter('unread')"
+        >
+          Unread
+        </button>
+        <button
+          type="button"
+          class="btn btn--ghost btn--small"
+          [class.is-active]="filter() === 'read'"
+          [attr.aria-pressed]="filter() === 'read'"
+          (click)="setFilter('read')"
+        >
+          Read
+        </button>
+      </div>
+    </div>
+
+    @if (actionError()) {
+      <p class="error-state" role="alert">{{ actionError() }}</p>
+    }
+
+    @if (messagesLoading()) {
+      <p class="loading-text" role="status">Loading messages...</p>
+    } @else if (messagesError()) {
+      <div class="error-state" role="alert">
+        <p>{{ messagesError() }}</p>
+        <button type="button" class="btn btn--ghost btn--small" (click)="retryMessages()">Retry</button>
+      </div>
+    } @else if (visible().length === 0) {
+      <p class="empty-state">No messages.</p>
+    } @else {
+      <ul>
+        @for (m of visible(); track m._id) {
+          <li class="message-row" [class.is-unread]="m.status === 'unread'">
+            <div class="message-row__top">
+              <span class="message-row__name">{{ m.name }}</span>
+              <span class="message-row__email">{{ m.email }}</span>
+              <span class="message-row__date">{{ m.date }}</span>
+              <span class="status-pill" [class.unread]="m.status === 'unread'">
+                {{ m.status === 'unread' ? 'Unread' : 'Read' }}
+              </span>
+            </div>
+            <p class="message-row__body">{{ m.message }}</p>
+            <div class="message-row__actions">
+              @if (confirmDeleteId() === m._id) {
+                <span class="message-row__confirm">Delete?</span>
+                <button
+                  type="button"
+                  class="btn btn--danger btn--small"
+                  [disabled]="busyId() === m._id"
+                  (click)="confirmDelete(m._id!)"
+                >
+                  Confirm
+                </button>
+                <button
+                  type="button"
+                  class="btn btn--ghost btn--small"
+                  [disabled]="busyId() === m._id"
+                  (click)="cancelDelete()"
+                >
+                  Cancel
+                </button>
+              } @else {
+                <button
+                  type="button"
+                  class="btn btn--ghost btn--small"
+                  [disabled]="busyId() === m._id"
+                  (click)="toggleStatus(m)"
+                >
+                  {{ m.status === 'unread' ? 'Mark as read' : 'Mark as unread' }}
+                </button>
+                <button
+                  type="button"
+                  class="btn btn--danger btn--small"
+                  [disabled]="busyId() === m._id"
+                  (click)="requestDelete(m._id!)"
+                >
+                  Delete
+                </button>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</section>
