@@ -1,1 +1,105 @@
-<p>skills works!</p>
+<section class="admin-skills">
+  <div class="admin-view__header">
+    <div>
+      <p class="eyebrow">Admin</p>
+      <h1>Skills</h1>
+    </div>
+  </div>
+
+  <form class="admin-panel admin-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="form-row">
+      <label for="skill-name">Skill name</label>
+      <input type="text" id="skill-name" formControlName="skillName" maxlength="60" />
+      @if (form.controls.skillName.invalid && form.controls.skillName.touched) {
+        <div class="msg">
+          @if (form.controls.skillName.errors?.['required']) {
+            <p>Skill name is required.</p>
+          }
+          @if (form.controls.skillName.errors?.['maxlength']) {
+            <p>Skill name must be 60 characters or fewer.</p>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="form-row">
+      <label for="skill-category">Category</label>
+      <select id="skill-category" formControlName="category">
+        @for (category of categories; track category) {
+          <option [value]="category">{{ category }}</option>
+        }
+      </select>
+      @if (form.controls.category.invalid && form.controls.category.touched) {
+        <div class="msg">
+          <p>Choose a category.</p>
+        </div>
+      }
+    </div>
+
+    <div class="admin-form-actions">
+      <button type="submit" class="btn btn--primary" [disabled]="saving()">
+        @if (editingId()) { Save changes } @else { Add skill }
+      </button>
+      @if (editingId()) {
+        <button type="button" class="btn btn--ghost" (click)="cancelEdit()">Cancel</button>
+      }
+    </div>
+
+    @if (actionError()) {
+      <p class="error-state" role="alert">{{ actionError() }}</p>
+    }
+  </form>
+
+  <div class="admin-panel">
+    @if (loading()) {
+      <p class="loading-text" role="status">Loading skills...</p>
+    } @else if (error()) {
+      <div class="error-state" role="alert">
+        <p>{{ error() }}</p>
+        <button type="button" class="btn btn--ghost btn--small" (click)="retry()">Retry</button>
+      </div>
+    } @else if (skills().length === 0) {
+      <p class="empty-state">No skills yet.</p>
+    } @else {
+      @for (group of grouped(); track group.category) {
+        <section class="admin-skill-group">
+          <h2 class="admin-panel__title">{{ group.category }}</h2>
+          <ul>
+            @for (skill of group.skills; track skill._id) {
+              <li class="admin-entry" [class.is-editing]="editingId() === skill._id">
+                <span class="admin-entry__name">{{ skill.skillName }}</span>
+                <div class="admin-entry__actions">
+                  @if (confirmDeleteId() === skill._id) {
+                    <span class="admin-entry__confirm">Delete?</span>
+                    <button
+                      type="button"
+                      class="btn btn--danger btn--small"
+                      [disabled]="saving()"
+                      (click)="confirmDelete(skill._id!)"
+                    >
+                      Confirm
+                    </button>
+                    <button type="button" class="btn btn--ghost btn--small" (click)="cancelDelete()">
+                      Cancel
+                    </button>
+                  } @else {
+                    <button type="button" class="btn btn--ghost btn--small" (click)="startEdit(skill)">
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn--danger btn--small"
+                      (click)="requestDelete(skill._id!)"
+                    >
+                      Delete
+                    </button>
+                  }
+                </div>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    }
+  </div>
+</section>

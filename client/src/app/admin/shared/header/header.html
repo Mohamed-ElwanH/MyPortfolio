@@ -1,17 +1,18 @@
 <header class="site-header">
   <div class="container site-header__inner">
-    <a routerLink="home" class="brand">
+    <a routerLink="/admin" class="brand">
       <span class="brand__mark">JD</span>
       <span class="brand__name">Jane Doe</span>
     </a>
     <nav class="site-nav" aria-label="Primary">
-      <a routerLink="home-admin" routerLinkActive="is-active" class="site-nav__link is-active">Home</a>
+      <a routerLink="home-admin" routerLinkActive="is-active" class="site-nav__link">Home</a>
       <a routerLink="about-admin" routerLinkActive="is-active" class="site-nav__link">About</a>
       <a routerLink="skills-admin" routerLinkActive="is-active" class="site-nav__link">Skills</a>
       <a routerLink="projects-admin" routerLinkActive="is-active" class="site-nav__link">Projects</a>
       <a routerLink="education-admin" routerLinkActive="is-active" class="site-nav__link">Education</a>
     </nav>
     <a routerLink="/home" routerLinkActive="is-active" class="site-header__admin">User view</a>
+    <button type="button" class="btn btn--ghost btn--small" (click)="logout()">Log out</button>
     <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
