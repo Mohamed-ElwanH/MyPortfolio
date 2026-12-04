@@ -1,10 +1,18 @@
 <footer class="site-footer">
   <div class="container site-footer__inner">
-    <p class="site-footer__copy">© 2026 {{aboutData?.fullName}}. Built from scratch.</p>
-    <ul class="site-footer__social">
-      <li><a [href]="aboutData?.githubURL" target="_blank">GitHub</a></li>
-      <li><a [href]="aboutData?.linkedInURL" target="_blank">LinkedIn</a></li>
-      <li><a [href]="'mailto:' + aboutData?.email">Email</a></li>
-    </ul>
+    <p class="site-footer__copy">&copy; {{ year }} @if (aboutData(); as about) { {{ about.fullName }}. } Built from scratch.</p>
+    @if (aboutData(); as about) {
+      <ul class="site-footer__social">
+        @if (isSafeUrl(about.githubURL)) {
+          <li><a [href]="about.githubURL" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        }
+        @if (isSafeUrl(about.linkedInURL)) {
+          <li><a [href]="about.linkedInURL" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        }
+        @if (about.email) {
+          <li><a [href]="'mailto:' + about.email">Email</a></li>
+        }
+      </ul>
+    }
   </div>
 </footer>
