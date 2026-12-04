@@ -1,1 +1,51 @@
-<p>home works!</p>
+<!-- ============================== INTRO ============================== -->
+<section class="home-intro">
+  <div class="container">
+    @if (aboutLoading()) {
+      <p class="loading-text" role="status">Loading profile...</p>
+    } @else if (aboutError()) {
+      <div class="error-state" role="alert">
+        <p>{{ aboutError() }}</p>
+        <button class="btn btn--ghost btn--small" (click)="retryAbout()">Retry</button>
+      </div>
+    } @else if (aboutData(); as about) {
+      <p class="eyebrow">{{ about.title }}</p>
+      <h1>{{ about.fullName }}</h1>
+      <p class="home-intro__bio">{{ about.shortBio }}</p>
+      <div class="home-intro__actions">
+        <a routerLink="/projects" class="btn btn--primary">View my projects</a>
+        <a routerLink="/about" class="btn btn--ghost">About me</a>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- ============================== FEATURED ============================== -->
+<section class="home-featured">
+  <div class="container">
+    <p class="eyebrow">Work</p>
+    <h2>Featured projects</h2>
+  </div>
+
+  @if (projectsLoading()) {
+    <div class="container">
+      <p class="loading-text" role="status">Loading projects...</p>
+    </div>
+  } @else if (projectsError()) {
+    <div class="container">
+      <div class="error-state" role="alert">
+        <p>{{ projectsError() }}</p>
+        <button class="btn btn--ghost btn--small" (click)="retryProjects()">Retry</button>
+      </div>
+    </div>
+  } @else if (featured().length === 0) {
+    <div class="container">
+      <p class="empty-state">No projects yet.</p>
+    </div>
+  } @else {
+    <app-project-grid [projects]="featured()"></app-project-grid>
+    <div class="container">
+      <a routerLink="/projects" class="link-arrow">All projects</a>
+    </div>
+  }
+</section>
