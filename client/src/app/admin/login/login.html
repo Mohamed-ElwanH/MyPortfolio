@@ -1,0 +1,41 @@
+<main class="login">
+  <form class="login__card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <h1>Admin login</h1>
+
+    <div class="form-row">
+      <label for="login-username">Username</label>
+      <input type="text" id="login-username" name="username" autocomplete="username" formControlName="username" />
+      @if (form.controls.username.invalid && form.controls.username.touched) {
+        <div class="msg">
+          <p role="alert">Username is required.</p>
+        </div>
+      }
+    </div>
+
+    <div class="form-row">
+      <label for="login-password">Password</label>
+      <input
+        type="password"
+        id="login-password"
+        name="password"
+        autocomplete="current-password"
+        formControlName="password"
+      />
+      @if (form.controls.password.invalid && form.controls.password.touched) {
+        <div class="msg">
+          <p role="alert">Password is required.</p>
+        </div>
+      }
+    </div>
+
+    @if (error()) {
+      <p class="login__error" role="alert">{{ error() }}</p>
+    }
+
+    <button type="submit" class="btn btn--primary btn--block" [disabled]="submitting()">
+      @if (submitting()) { Signing in... } @else { Sign in }
+    </button>
+
+    <a routerLink="/home" class="link-arrow">Back to site</a>
+  </form>
+</main>

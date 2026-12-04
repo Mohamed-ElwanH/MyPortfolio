@@ -1,0 +1,58 @@
+.login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-5);
+}
+
+.login__card {
+  width: 100%;
+  max-width: 400px;
+  padding: var(--sp-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.login__error {
+  color: var(--danger);
+}
+
+/* ------------------------- Form fields -------------------------
+   Same rules as .form-row in contact-form.css (component-scoped there). */
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.form-row label {
+  font-size: 0.82rem;
+  color: var(--text-faint);
+  font-weight: 500;
+}
+
+.form-row input {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.form-row input::placeholder {
+  color: var(--text-faint);
+}
+
+.form-row input:focus {
+  border-color: var(--accent);
+  outline: none;
+  background: var(--surface);
+}
