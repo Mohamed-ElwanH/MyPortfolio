@@ -95,7 +95,7 @@
                     <p>Image URL is required</p>
                   }
                   @if (project.get('img')?.errors?.['invalidUrl']) {
-                    <p>Invalid URL format</p>
+                    <p>Enter a full URL starting with http:// or https://</p>
                   }
                 </div>
               }
@@ -115,7 +115,7 @@
                     <p>Live link is required</p>
                   }
                   @if (project.get('liveLink')?.errors?.['invalidUrl']) {
-                    <p>Invalid URL format</p>
+                    <p>Enter a full URL starting with http:// or https://</p>
                   }
                 </div>
               }
@@ -135,7 +135,7 @@
                     <p>Repository link is required</p>
                   }
                   @if (project.get('repoLink')?.errors?.['invalidUrl']) {
-                    <p>Invalid URL format</p>
+                    <p>Enter a full URL starting with http:// or https://</p>
                   }
                 </div>
               }
