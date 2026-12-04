@@ -3,13 +3,23 @@ const msgSchema = require('../models/Messages.js');
 const router = express.Router();
 const Messages = msgSchema;
 const { sendError, sendNotFound, pickFields } = require('../utils/errors.js');
+const { rateLimit } = require('express-rate-limit');
+
+// Public contact-form endpoint: 5 messages per IP per 15 minutes.
+const messageLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  handler: (req, res) => res.status(429).json({ error: 'Too many messages. Please try again later.' }),
+});
 
 // Only these are client-supplied on POST; date and status are server-set.
 const MESSAGE_FIELDS = ['name', 'email', 'message'];
 const MESSAGE_UPDATE_FIELDS = ['name', 'email', 'message', 'date', 'status'];
 const MESSAGE_STATUSES = ['unread', 'read'];
 
-router.post("/", async (req, res) => {
+router.post("/", messageLimiter, async (req, res) => {
   try {
     const data = pickFields(req.body, MESSAGE_FIELDS);
     data.date = new Date().toISOString().slice(0, 10); // YYYY-MM-DD (UTC)

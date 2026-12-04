@@ -3,6 +3,15 @@ const connectDB = require('./config/db.js');
 const cors = require('cors');
 const app = express();
 
+// When behind reverse proxies (nginx, Vercel...), trust the given hop count
+// so req.ip reflects the real client for rate limiting.
+if (process.env.TRUST_PROXY) {
+  const trustProxy = Number(process.env.TRUST_PROXY);
+  if (Number.isInteger(trustProxy) && trustProxy >= 0) {
+    app.set('trust proxy', trustProxy);
+  }
+}
+
 const corsOrigin = (process.env.CORS_ORIGIN || 'http://localhost:4200')
   .split(',')
   .map(origin => origin.trim())
