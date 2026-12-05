@@ -1,4 +1,5 @@
 const express = require("express");
+const mongoose = require("mongoose");
 const projectSchema = require("../models/Projects.js");
 const router = express.Router();
 const Project = projectSchema;
@@ -8,7 +9,11 @@ const PROJECT_FIELDS = ['title', 'meta', 'desc', 'tags', 'img', 'liveLink', 'rep
 
 router.post("/", async (req, res) => {
   try {
-    const proj = await Project.create(pickFields(req.body, PROJECT_FIELDS));
+    const maxOrderDoc = await Project.findOne({}, { order: 1 }).sort({ order: -1 });
+    const nextOrder = maxOrderDoc ? (maxOrderDoc.order ?? 0) + 1 : 0;
+    const data = pickFields(req.body, PROJECT_FIELDS);
+    data.order = nextOrder;
+    const proj = await Project.create(data);
     res.status(201).json(proj);
   } catch (err) {
     sendError(res, err);
@@ -17,8 +22,35 @@ router.post("/", async (req, res) => {
 
 router.get("/", async (req, res) => {
   try {
-    const proj = await Project.find();
+    const proj = await Project.find().sort({ order: 1, createdAt: 1 });
     res.status(200).json(proj);
+  } catch (err) {
+    sendError(res, err);
+  }
+});
+
+// Saves a new display order. Body: { ids: [projectId, ...] } - the array index
+// becomes the project's order. Must stay registered before /:id so "reorder"
+// is not parsed as an id. Write methods are admin-protected at mount level.
+router.put('/reorder', async (req, res) => {
+  try {
+    const { ids } = req.body || {};
+    const valid =
+      Array.isArray(ids) &&
+      ids.length > 0 &&
+      ids.every((id) => typeof id === 'string' && mongoose.isValidObjectId(id));
+    if (!valid) {
+      return res.status(400).json({ error: 'ids must be a non-empty array of project ids' });
+    }
+    const ops = ids.map((id, index) => ({
+      updateOne: {
+        filter: { _id: id },
+        update: { $set: { order: index } },
+      },
+    }));
+    await Project.bulkWrite(ops);
+    const projects = await Project.find().sort({ order: 1, createdAt: 1 });
+    res.status(200).json(projects);
   } catch (err) {
     sendError(res, err);
   }
@@ -53,6 +85,10 @@ router.put("/", async (req, res) => {
     for (const item of data) {
       await new Project(item).validate();
     }
+    // The submitted array order is the display order.
+    data.forEach((item, index) => {
+      item.order = index;
+    });
     await Project.deleteMany({});
     const projects = await Project.insertMany(data, { runValidators: true });
     res.status(200).json(projects);

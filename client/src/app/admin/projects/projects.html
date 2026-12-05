@@ -25,9 +25,34 @@
     <form class="projects-form" (ngSubmit)="onSubmit()" [formGroup]="form" novalidate>
       <div formArrayName="projects" class="entry-list">
         @for (project of projects.controls; track $index; let i = $index) {
-          <div class="entry admin-card" [formGroupName]="i">
+          <div
+            class="entry admin-card"
+            [formGroupName]="i"
+            [attr.draggable]="canDrag(i) && armedIndex() === i ? 'true' : 'false'"
+            [class.is-dragging]="dragIndex() === i"
+            [class.is-drop-target]="dropTarget() === i"
+            (dragstart)="onDragStart($event, i)"
+            (dragover)="onDragOver($event, i)"
+            (dragleave)="onDragLeave(i)"
+            (drop)="onDrop($event, i)"
+            (dragend)="onDragEnd()"
+            (mouseup)="onCardMouseUp()"
+          >
             <div class="admin-card__top">
-              <span class="admin-card__tag">Project #{{ i + 1 }}</span>
+              <div class="admin-card__lead">
+                <button
+                  type="button"
+                  class="drag-handle"
+                  [disabled]="!canDrag(i)"
+                  (mousedown)="armedIndex.set(i)"
+                  (touchstart)="armedIndex.set(i)"
+                  [attr.aria-label]="'Reorder project ' + (i + 1)"
+                  [attr.title]="canDrag(i) ? 'Drag to reorder' : 'Save the project first to reorder it'"
+                >
+                  ⠿
+                </button>
+                <span class="admin-card__tag">Project #{{ i + 1 }}</span>
+              </div>
               <button
                 type="button"
                 class="btn btn--danger btn--small"

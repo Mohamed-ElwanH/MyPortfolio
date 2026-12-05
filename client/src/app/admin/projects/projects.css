@@ -3,6 +3,50 @@
   flex-direction: column;
 }
 
+.admin-card__lead {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: grab;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.drag-handle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+}
+
+.drag-handle:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.entry.is-dragging {
+  opacity: 0.5;
+}
+
+.entry.is-drop-target {
+  outline: 2px dashed var(--accent);
+  outline-offset: 2px;
+}
+
 .entry-list {
   display: flex;
   flex-direction: column;

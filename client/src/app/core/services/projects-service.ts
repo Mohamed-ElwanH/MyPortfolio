@@ -34,6 +34,12 @@ export class ProjectsService {
     return this._http.delete<IProjectsAPI>(`${this.apiURL}/${id}`);
   }
 
+  // PUT /projects/reorder -> saves the display order; body { ids: [...] },
+  // the server returns the list sorted by the new order.
+  reorder(ids: string[]): Observable<IProjectsAPI[]> {
+    return this._http.put<IProjectsAPI[]>(`${this.apiURL}/reorder`, { ids });
+  }
+
   // PUT /projects -> deletes every existing project, then inserts the given ones.
   replaceAll(data: IProjectsAPI[]): Observable<IProjectsAPI[]> {
     return this._http.put<IProjectsAPI[]>(this.apiURL, data);

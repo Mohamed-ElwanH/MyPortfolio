@@ -7,6 +7,7 @@ export interface IProjectsAPI {
   img?: string;
   liveLink?: string;
   repoLink?: string;
+  order?: number;
 }
 
 // Body of POST /projects: every field, no _id yet.
