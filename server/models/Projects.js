@@ -18,15 +18,30 @@ const projectSchema = new mongoose.Schema({
   },
   img: {
     type: String,
-    required: true,
+    trim: true,
+    default: '',
+    match: [
+      /^$|^https?:\/\/\S+$/i,
+      "Please fill a valid URL",
+    ],
   },
-  liveLink:{
-    type:String,
-    required:true
+  liveLink: {
+    type: String,
+    trim: true,
+    default: '',
+    match: [
+      /^$|^https?:\/\/\S+$/i,
+      "Please fill a valid URL",
+    ],
   },
   repoLink: {
     type: String,
-    required: true,
+    trim: true,
+    default: '',
+    match: [
+      /^$|^https?:\/\/\S+$/i,
+      "Please fill a valid URL",
+    ],
   },
 });
 module.exports = mongoose.model("Projects", projectSchema);

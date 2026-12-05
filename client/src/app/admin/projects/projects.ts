@@ -71,9 +71,9 @@ export class Projects implements OnInit {
       title: project.title.trim(),
       meta: project.meta.trim(),
       tags: project.tags.trim(),
-      img: project.img.trim(),
-      liveLink: project.liveLink.trim(),
-      repoLink: project.repoLink.trim(),
+      img: project.img?.trim() ?? '',
+      liveLink: project.liveLink?.trim() ?? '',
+      repoLink: project.repoLink?.trim() ?? '',
       desc: project.desc.trim(),
     }));
 
@@ -132,13 +132,11 @@ export class Projects implements OnInit {
       title: new FormControl(data?.title || '', [Validators.required]),
       meta: new FormControl(data?.meta || '', [Validators.required]),
       tags: new FormControl(data?.tags || '', [Validators.required]),
-      img: new FormControl(data?.img || '', [Validators.required, UrlValidator.ValidUrl()]),
+      img: new FormControl(data?.img || '', [UrlValidator.ValidUrl()]),
       liveLink: new FormControl(data?.liveLink || '', [
-        Validators.required,
         UrlValidator.ValidUrl(),
       ]),
       repoLink: new FormControl(data?.repoLink || '', [
-        Validators.required,
         UrlValidator.ValidUrl(),
       ]),
       desc: new FormControl(data?.desc || '', [Validators.required]),

@@ -91,7 +91,7 @@
               </div>
 
               <div class="admin-field">
-                <label [for]="'proj-img-' + i">Image URL</label>
+                <label [for]="'proj-img-' + i">Image URL (optional)</label>
                 <input
                   type="text"
                   [id]="'proj-img-' + i"
@@ -100,9 +100,6 @@
                 />
                 @if (project.get('img')?.touched && project.get('img')?.invalid) {
                   <div class="msg">
-                    @if (project.get('img')?.errors?.['required']) {
-                      <p>Image URL is required</p>
-                    }
                     @if (project.get('img')?.errors?.['invalidUrl']) {
                       <p>Enter a full URL starting with http:// or https://</p>
                     }
@@ -111,7 +108,7 @@
               </div>
 
               <div class="admin-field">
-                <label [for]="'proj-live-' + i">Live Link</label>
+                <label [for]="'proj-live-' + i">Live Link (optional)</label>
                 <input
                   type="text"
                   [id]="'proj-live-' + i"
@@ -120,9 +117,6 @@
                 />
                 @if (project.get('liveLink')?.touched && project.get('liveLink')?.invalid) {
                   <div class="msg">
-                    @if (project.get('liveLink')?.errors?.['required']) {
-                      <p>Live link is required</p>
-                    }
                     @if (project.get('liveLink')?.errors?.['invalidUrl']) {
                       <p>Enter a full URL starting with http:// or https://</p>
                     }
@@ -131,7 +125,7 @@
               </div>
 
               <div class="admin-field">
-                <label [for]="'proj-repo-' + i">Repository Link</label>
+                <label [for]="'proj-repo-' + i">Repository Link (optional)</label>
                 <input
                   type="text"
                   [id]="'proj-repo-' + i"
@@ -140,9 +134,6 @@
                 />
                 @if (project.get('repoLink')?.touched && project.get('repoLink')?.invalid) {
                   <div class="msg">
-                    @if (project.get('repoLink')?.errors?.['required']) {
-                      <p>Repository link is required</p>
-                    }
                     @if (project.get('repoLink')?.errors?.['invalidUrl']) {
                       <p>Enter a full URL starting with http:// or https://</p>
                     }

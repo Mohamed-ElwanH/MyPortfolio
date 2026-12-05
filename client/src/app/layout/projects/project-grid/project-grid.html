@@ -18,7 +18,7 @@
       @for (project of projects(); track project._id ?? $index; let i = $index) {
         <article class="project-card" [attr.data-project-id]="i + 1">
           <div class="project-card__media">
-            @if (!isImageFailed(project._id)) {
+            @if (project.img?.trim() && !isImageFailed(project._id)) {
               <img
                 [src]="project.img"
                 [alt]="project.title"
@@ -53,7 +53,7 @@
                   [href]="project.repoLink"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="link-arrow">Source code</a>
+                  class="link-arrow">Source</a>
               }
             </div>
           </div>
