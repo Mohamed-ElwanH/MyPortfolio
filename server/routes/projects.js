@@ -48,6 +48,11 @@ router.put("/", async (req, res) => {
     if (invalid) {
       return res.status(400).json({ error: 'Body must be a non-empty object or a non-empty array of objects' });
     }
+    // Validate every item before touching the collection, so an invalid one
+    // leaves the existing data untouched.
+    for (const item of data) {
+      await new Project(item).validate();
+    }
     await Project.deleteMany({});
     const projects = await Project.insertMany(data, { runValidators: true });
     res.status(200).json(projects);

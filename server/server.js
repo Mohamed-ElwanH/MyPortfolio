@@ -1,6 +1,7 @@
 const express = require('express');
 const connectDB = require('./config/db.js');
 const cors = require('cors');
+const helmet = require('helmet');
 const app = express();
 
 // When behind reverse proxies (nginx, Vercel...), trust the given hop count
@@ -17,11 +18,13 @@ const corsOrigin = (process.env.CORS_ORIGIN || 'http://localhost:4200')
   .map(origin => origin.trim())
   .filter(Boolean);
 
+app.use(helmet());
+
 app.use(cors({
   origin: corsOrigin  // comma-separated list, e.g. "http://localhost:4200,https://example.com"
 }));
 
-app.use(express.json());
+app.use(express.json({ limit: '100kb' }));
 
 const aboutRoute = require('./routes/about.js');
 const eduRoute = require('./routes/education.js');
@@ -55,10 +58,17 @@ app.use((req, res) => {
   res.status(404).json({ error: 'Not found' });
 });
 
-// Central error handler: malformed JSON body -> 400, everything else -> generic 500
+// Central error handler: malformed JSON body -> 400, oversized body -> 413,
+// multer rejections -> 400, everything else -> generic 500
 app.use((err, req, res, next) => {
   if (err.type === 'entity.parse.failed' || (err instanceof SyntaxError && err.status === 400)) {
     return res.status(400).json({ error: 'Invalid JSON body' });
+  }
+  if (err.type === 'entity.too.large') {
+    return res.status(413).json({ error: 'Payload too large' });
+  }
+  if (err.name === 'MulterError') {
+    return res.status(400).json({ error: err.message });
   }
   console.error(err);
   return res.status(500).json({ error: 'Server error' });

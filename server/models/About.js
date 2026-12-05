@@ -38,9 +38,8 @@ const aboutSchema = new mongoose.Schema({
     type: String,
     required: [true, "URL is required"],
     trim: true,
-    lowercase: true,
     match: [
-      /^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*\/?$/,
+      /^https?:\/\/\S+$/i,
       "Please fill a valid URL",
     ],
   },
@@ -48,9 +47,8 @@ const aboutSchema = new mongoose.Schema({
     type: String,
     required: [true, "URL is required"],
     trim: true,
-    lowercase: true,
     match: [
-      /^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*\/?$/,
+      /^https?:\/\/\S+$/i,
       "Please fill a valid URL",
     ],
   },
