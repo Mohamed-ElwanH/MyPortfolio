@@ -7,7 +7,7 @@ const upload = multer();
 const { sendError, sendNotFound, pickFields } = require('../utils/errors.js');
 
 const ABOUT_FIELDS = [
-  'fullName', 'title', 'location', 'availability', 'email',
+  'fullName', 'title', 'photoURL', 'location', 'availability', 'email',
   'shortBio', 'longBio', 'githubURL', 'linkedInURL',
 ];
 
@@ -17,6 +17,18 @@ router.patch('/', upload.none(), async (req, res) => {
     if (Object.keys(payload).length === 0) {
       return res.status(400).json({ error: 'No fields to update' });
     }
+
+    // Validate photoURL: if present and non-empty, must start with http:// or https://
+    if (payload.photoURL && payload.photoURL !== '') {
+      const url = payload.photoURL.trim();
+      if (url && !url.startsWith('http://') && !url.startsWith('https://')) {
+        return res.status(400).json({ error: 'Photo URL must start with http:// or https://' });
+      }
+      if (url.length > 500) {
+        return res.status(400).json({ error: 'Photo URL must be 500 characters or less' });
+      }
+    }
+
     const about = await About.findByIdAndUpdate('singleton', payload, {
       new: true,
       upsert: true,

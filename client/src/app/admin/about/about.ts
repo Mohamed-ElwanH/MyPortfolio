@@ -39,6 +39,9 @@ export class About implements OnInit {
 
   ngOnInit(): void {
     this.loadAbout();
+    this.form.get('photoURL')?.valueChanges.subscribe(() => {
+      this.photoPreviewError.set(false);
+    });
   }
 
   retry(): void {

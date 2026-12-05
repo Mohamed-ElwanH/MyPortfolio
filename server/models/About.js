@@ -54,6 +54,12 @@ const aboutSchema = new mongoose.Schema({
       "Please fill a valid URL",
     ],
   },
+  photoURL: {
+    type: String,
+    trim: true,
+    default: '',
+    maxlength: [500, 'Photo URL must be 500 characters or less'],
+  },
 });
 
 module.exports = mongoose.model("About", aboutSchema);

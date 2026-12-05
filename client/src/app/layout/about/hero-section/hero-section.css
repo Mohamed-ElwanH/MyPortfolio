@@ -116,6 +116,14 @@
   object-fit: cover;
 }
 
+.hero__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+}
+
 @media (max-width: 960px) {
   .hero__grid {
     grid-template-columns: 1fr;
