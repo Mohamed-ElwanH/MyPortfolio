@@ -9,6 +9,7 @@ export interface IAboutAPI{
     longBio:string;
     githubURL:string;
     linkedInURL:string;
+    photoURL?:string;
 
 }
 

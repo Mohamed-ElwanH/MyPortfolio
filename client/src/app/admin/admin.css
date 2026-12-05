@@ -1,0 +1,23 @@
+.admin-shell {
+  /* Sharp corners everywhere in the admin; the sidebar width is read by the
+     admin header (var(--admin-sidebar-w)). */
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --admin-sidebar-w: 240px;
+
+  min-height: 100vh;
+}
+
+.admin-main {
+  max-width: 1000px;
+  margin-left: var(--admin-sidebar-w);
+  padding: var(--sp-6) var(--sp-7);
+}
+
+@media (max-width: 900px) {
+  .admin-main {
+    margin-left: 0;
+    padding: var(--sp-5);
+  }
+}

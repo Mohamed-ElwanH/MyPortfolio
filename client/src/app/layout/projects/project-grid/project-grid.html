@@ -1,48 +1,64 @@
-<section class="container">
+<section class="container" [attr.aria-busy]="loading()">
   <div class="projects-grid" id="projects-grid">
-    @for (project of projects(); track project._id ?? $index; let i = $index) {
-      <article class="project-card" [attr.data-project-id]="i + 1">
-        <div class="project-card__media">
-          @if (!isImageFailed(project._id)) {
-            <img
-              [src]="project.img"
-              [alt]="project.title"
-              loading="lazy"
-              (error)="markImageFailed(project._id)"
-            />
-          } @else {
-            <div class="project-card__media-placeholder"></div>
-          }
-        </div>
-        <div class="project-card__body">
-          <p class="project-card__meta">{{ project.meta }}</p>
-          <h3 class="project-card__title">{{ project.title }}</h3>
-          <p class="project-card__desc">{{ project.desc }}</p>
-          <ul class="tag-list">
-            @for (tag of getTags(project); track tag) {
-              <li class="tag">
-                {{ tag }}
-              </li>
-            }
-          </ul>
-          <div class="project-card__links">
-            @if (isValidUrl(project.liveLink)) {
-              <a
-                [href]="project.liveLink"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="link-arrow">Live site</a>
-            }
-            @if (isValidUrl(project.repoLink)) {
-              <a
-                [href]="project.repoLink"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="link-arrow">Source code</a>
+    @if (loading()) {
+      @for (s of skeletons(); track $index) {
+        <article class="project-card" aria-hidden="true">
+          <div class="project-card__media">
+            <div class="skeleton" style="height: 100%"></div>
+          </div>
+          <div class="project-card__body">
+            <div class="skeleton skeleton--text" style="width: 30%"></div>
+            <div class="skeleton skeleton--title"></div>
+            <div class="skeleton skeleton--text"></div>
+            <div class="skeleton skeleton--text" style="width: 70%"></div>
+          </div>
+        </article>
+      }
+    } @else {
+      @for (project of projects(); track project._id ?? $index; let i = $index) {
+        <article class="project-card" [attr.data-project-id]="i + 1">
+          <div class="project-card__media">
+            @if (!isImageFailed(project._id)) {
+              <img
+                [src]="project.img"
+                [alt]="project.title"
+                loading="lazy"
+                (error)="markImageFailed(project._id)"
+              />
+            } @else {
+              <div class="project-card__media-placeholder"></div>
             }
           </div>
-        </div>
-      </article>
+          <div class="project-card__body">
+            <p class="project-card__meta">{{ project.meta }}</p>
+            <h3 class="project-card__title">{{ project.title }}</h3>
+            <p class="project-card__desc">{{ project.desc }}</p>
+            <ul class="tag-list">
+              @for (tag of getTags(project); track tag) {
+                <li class="tag">
+                  {{ tag }}
+                </li>
+              }
+            </ul>
+            <div class="project-card__links">
+              @if (isValidUrl(project.liveLink)) {
+                <a
+                  [href]="project.liveLink"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-arrow">Live site</a>
+              }
+              @if (isValidUrl(project.repoLink)) {
+                <a
+                  [href]="project.repoLink"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-arrow">Source code</a>
+              }
+            </div>
+          </div>
+        </article>
+      }
     }
   </div>
 </section>

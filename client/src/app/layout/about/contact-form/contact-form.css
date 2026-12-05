@@ -8,6 +8,12 @@
   padding-block: var(--sp-9);
 }
 
+/* Anchor target for the hero "Get in touch" button: keep the sticky header
+   from covering the section top when scrolled to. */
+#contact {
+  scroll-margin-top: calc(var(--nav-h) + var(--sp-4));
+}
+
 .contact__grid {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;

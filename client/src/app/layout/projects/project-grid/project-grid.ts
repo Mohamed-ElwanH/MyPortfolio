@@ -1,4 +1,4 @@
-import { Component, input, signal } from '@angular/core';
+import { Component, computed, input, signal } from '@angular/core';
 import { IProjectsAPI } from '../../../core/models/projects.models';
 
 @Component({
@@ -8,7 +8,12 @@ import { IProjectsAPI } from '../../../core/models/projects.models';
 })
 export class ProjectGrid {
   projects = input<IProjectsAPI[]>([]);
-  
+
+  // Presentational component: the parent drives this while it fetches.
+  loading = input(false);
+  skeletonCount = input(4);
+  readonly skeletons = computed(() => Array.from({ length: this.skeletonCount() }));
+
   readonly failedImages = signal<Set<string>>(new Set());
 
   getTags(project: IProjectsAPI): string[] {

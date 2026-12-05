@@ -60,15 +60,19 @@
 .site-nav__link.is-active::after { right: 0; }
 .site-nav__link.is-active { color: var(--text); }
 
-.site-header__admin {
-  font-size: 0.85rem;
-  color: var(--text-faint);
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  padding: 7px 12px;
+  color: var(--text-muted);
   transition: color var(--transition), border-color var(--transition);
 }
-.site-header__admin:hover { color: var(--accent-2); border-color: var(--accent-2); }
+.theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+.theme-toggle svg { display: block; }
 
 .nav-toggle {
   display: none;

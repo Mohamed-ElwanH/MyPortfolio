@@ -8,7 +8,10 @@
 
 /* -------------------------------- Tokens -------------------------------- */
 :root {
+  color-scheme: light;
+
   /* Color — warm paper background, ink text, a blue + ochre accent pair */
+  --on-accent: #ffffff;
   --bg: #f7f5f1;
   --bg-raised: #f1eee7;
   --surface: #ffffff;
@@ -18,7 +21,7 @@
 
   --text: #2b2a26;
   --text-muted: #6b6659;
-  --text-faint: #9a9484;
+  --text-faint: #746e63;
 
   --accent: #3c5a6b;
   --accent-strong: #2c4552;
@@ -56,6 +59,37 @@
   --sp-7: 48px;
   --sp-8: 64px;
   --sp-9: 96px;
+}
+
+/* --------------------------- Dark theme ---------------------------
+   Same warm hues as the light palette, re-tuned for dark surfaces.
+   Mirrors the dark admin header that previously hardcoded these. */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --on-accent: #161512;
+  --bg: #1c1b19;
+  --bg-raised: #23211d;
+  --surface: #26231f;
+  --surface-hover: #2e2b26;
+  --border: #38352e;
+  --border-soft: #302d27;
+
+  --text: #ece8df;
+  --text-muted: #b5ad9c;
+  --text-faint: #968f80;
+
+  --accent: #8fb4c8;
+  --accent-strong: #a9c6d6;
+  --accent-soft: rgba(143, 180, 200, 0.14);
+
+  --accent-2: #d1ab5e;
+  --accent-2-soft: rgba(209, 171, 94, 0.16);
+
+  --success: #93c193;
+  --success-soft: rgba(147, 193, 147, 0.14);
+  --danger: #e2917d;
+  --danger-soft: rgba(226, 145, 125, 0.14);
 }
 
 /* -------------------------------- Reset ---------------------------------- */
@@ -136,6 +170,39 @@ h3 { font-size: 1.2rem; line-height: 1.35; }
   margin-top: var(--sp-3);
 }
 
+/* --------------------------------- Forms ----------------------------------
+   Global baseline for form controls and labels; components may layer on top. */
+input,
+textarea,
+select {
+  width: 100%;
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+label {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
 /* -------------------------------- Buttons --------------------------------- */
 .btn {
   display: inline-flex;
@@ -150,7 +217,7 @@ h3 { font-size: 1.2rem; line-height: 1.35; }
   transition: background var(--transition), border-color var(--transition), color var(--transition);
 }
 
-.btn--primary { background: var(--accent); color: #ffffff; }
+.btn--primary { background: var(--accent); color: var(--on-accent); }
 .btn--primary:hover { background: var(--accent-strong); }
 
 .btn--ghost { border-color: var(--border); color: var(--text); }
@@ -171,7 +238,7 @@ h3 { font-size: 1.2rem; line-height: 1.35; }
 .link-arrow::after { content: ' →'; }
 .link-arrow:hover { color: var(--accent); border-color: var(--accent); }
 input.ng-invalid.ng-touched {
-  border: solid 4px red;
+  border: solid 4px var(--danger);
 }
 .msg {
   margin-top: 4px;
@@ -179,4 +246,163 @@ input.ng-invalid.ng-touched {
 .msg p {
   font-size: 0.8rem;
   color: var(--danger);
+}
+
+/* ------------------------------ Admin pages -------------------------------
+   Shared by every admin screen. The shell (admin.css) narrows the radius
+   tokens to 2px inside the admin, so these all stay "sharp". */
+.admin-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+}
+
+.admin-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+/* The ochre eyebrow is decorative on the public site; keep it readable here. */
+.admin-shell .eyebrow {
+  color: var(--text-muted);
+}
+
+.admin-action {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.admin-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--sp-5);
+}
+
+.admin-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+
+.admin-section-title,
+.admin-card__tag {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.admin-section-title {
+  margin-bottom: var(--sp-2);
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-4);
+}
+
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.admin-field--full {
+  grid-column: 1 / -1;
+}
+
+.admin-field label {
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.admin-field textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.admin-form-grid > .error-state {
+  grid-column: 1 / -1;
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-6);
+}
+
+.admin-shell .loading-text,
+.admin-shell .empty-state {
+  color: var(--text-muted);
+}
+
+.admin-shell .error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  color: var(--danger);
+}
+
+.admin-shell .success-msg {
+  color: var(--success);
+  font-size: 0.85rem;
+}
+
+.admin-shell .error-msg {
+  color: var(--danger);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 720px) {
+  .admin-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ------------------------------- Skeletons --------------------------------
+   Loading placeholders. Base is --border; the shimmer sweeps a translucent
+   accent tint over it so both themes stay readable. */
+.skeleton {
+  background-color: var(--border);
+  background-image: linear-gradient(90deg, transparent 0%, var(--accent-soft) 50%, transparent 100%);
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  animation: skeleton-shimmer 1.4s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes skeleton-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeleton--text { height: 1em; width: 100%; }
+.skeleton--title { height: 2rem; width: 40%; }
+.skeleton--card { min-height: 280px; }
+.skeleton--stat { min-height: 96px; }
+.skeleton--row { height: 48px; width: 100%; }
+
+/* Vertical rhythm for stacked skeleton lines. */
+.skeleton-stack > .skeleton + .skeleton {
+  margin-top: var(--sp-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
 }

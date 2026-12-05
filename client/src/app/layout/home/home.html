@@ -1,8 +1,15 @@
 <!-- ============================== INTRO ============================== -->
-<section class="home-intro">
+<section class="home-intro" [attr.aria-busy]="aboutLoading()">
   <div class="container">
     @if (aboutLoading()) {
-      <p class="loading-text" role="status">Loading profile...</p>
+      <div aria-hidden="true">
+        <div class="skeleton skeleton--title"></div>
+        <div class="skeleton-stack">
+          <div class="skeleton skeleton--text"></div>
+          <div class="skeleton skeleton--text" style="width: 80%"></div>
+          <div class="skeleton skeleton--text" style="width: 60%"></div>
+        </div>
+      </div>
     } @else if (aboutError()) {
       <div class="error-state" role="alert">
         <p>{{ aboutError() }}</p>
@@ -21,16 +28,14 @@
 </section>
 
 <!-- ============================== FEATURED ============================== -->
-<section class="home-featured">
+<section class="home-featured" [attr.aria-busy]="projectsLoading()">
   <div class="container">
     <p class="eyebrow">Work</p>
     <h2>Featured projects</h2>
   </div>
 
   @if (projectsLoading()) {
-    <div class="container">
-      <p class="loading-text" role="status">Loading projects...</p>
-    </div>
+    <app-project-grid [projects]="[]" [loading]="true" [skeletonCount]="2"></app-project-grid>
   } @else if (projectsError()) {
     <div class="container">
       <div class="error-state" role="alert">

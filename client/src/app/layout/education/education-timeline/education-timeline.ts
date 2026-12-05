@@ -8,4 +8,7 @@ import { IEducationAPI } from '../../../core/models/education.model';
 })
 export class EducationTimeline {
   eduData = input<IEducationAPI[]>([]);
+
+  // Presentational component: the parent drives this while it fetches.
+  loading = input(false);
 }

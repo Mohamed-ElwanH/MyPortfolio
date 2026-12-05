@@ -1,5 +1,5 @@
-<section class="admin-dashboard">
-  <div class="admin-view__header">
+<section class="admin-page" [attr.aria-busy]="statsLoading() || messagesLoading()">
+  <div class="admin-page-header">
     <div>
       <p class="eyebrow">Admin</p>
       <h1>Dashboard</h1>
@@ -7,7 +7,11 @@
   </div>
 
   @if (statsLoading()) {
-    <p class="loading-text" role="status">Loading stats...</p>
+    <div class="stat-grid" aria-hidden="true">
+      @for (s of [0, 1, 2, 3]; track $index) {
+        <div class="stat-card admin-card skeleton skeleton--stat"></div>
+      }
+    </div>
   } @else if (statsError()) {
     <div class="error-state" role="alert">
       <p>{{ statsError() }}</p>
@@ -15,19 +19,19 @@
     </div>
   } @else {
     <div class="stat-grid">
-      <div class="stat-card">
+      <div class="stat-card admin-card">
         <p class="stat-card__label">Projects</p>
         <p class="stat-card__value">{{ stats()?.projects }}</p>
       </div>
-      <div class="stat-card">
+      <div class="stat-card admin-card">
         <p class="stat-card__label">Skills</p>
         <p class="stat-card__value">{{ stats()?.skills }}</p>
       </div>
-      <div class="stat-card">
+      <div class="stat-card admin-card">
         <p class="stat-card__label">Education</p>
         <p class="stat-card__value">{{ stats()?.education }}</p>
       </div>
-      <div class="stat-card">
+      <div class="stat-card admin-card">
         <p class="stat-card__label">Unread messages</p>
         <p class="stat-card__value accent">
           {{ messagesLoading() || messagesError() ? '—' : unreadCount() }}
@@ -36,9 +40,9 @@
     </div>
   }
 
-  <section class="admin-panel" aria-labelledby="messages-title">
-    <div class="admin-panel__header">
-      <h2 id="messages-title" class="admin-panel__title">Messages</h2>
+  <section class="admin-messages" aria-labelledby="messages-title">
+    <div class="admin-messages__header">
+      <h2 id="messages-title" class="admin-section-title">Messages</h2>
       <div class="filter-group" role="group" aria-label="Filter messages">
         <button
           type="button"
@@ -75,7 +79,13 @@
     }
 
     @if (messagesLoading()) {
-      <p class="loading-text" role="status">Loading messages...</p>
+      <ul class="messages-list" aria-hidden="true">
+        @for (s of [0, 1, 2, 3]; track $index) {
+          <li class="message-row admin-card">
+            <div class="skeleton skeleton--row"></div>
+          </li>
+        }
+      </ul>
     } @else if (messagesError()) {
       <div class="error-state" role="alert">
         <p>{{ messagesError() }}</p>
@@ -84,9 +94,9 @@
     } @else if (visible().length === 0) {
       <p class="empty-state">No messages.</p>
     } @else {
-      <ul>
+      <ul class="messages-list">
         @for (m of visible(); track m._id) {
-          <li class="message-row" [class.is-unread]="m.status === 'unread'">
+          <li class="message-row admin-card" [class.is-unread]="m.status === 'unread'">
             <div class="message-row__top">
               <span class="message-row__name">{{ m.name }}</span>
               <span class="message-row__email">{{ m.email }}</span>

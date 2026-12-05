@@ -2,7 +2,7 @@
 
 <div class="projects-status">
   @if (loading()) {
-    <p class="loading-text" role="status">Loading projects...</p>
+    <app-project-grid [projects]="[]" [loading]="true"></app-project-grid>
   } @else if (error()) {
     <div class="error-state" role="alert">
       <p>{{ error() }}</p>

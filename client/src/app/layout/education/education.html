@@ -1,8 +1,8 @@
 <app-header></app-header>
 
-<section class="container">
+<section class="container" [attr.aria-busy]="loading()">
   @if (loading()) {
-    <p class="loading-text" role="status">Loading education...</p>
+    <app-education-timeline [eduData]="[]" [loading]="true"></app-education-timeline>
   } @else if (error()) {
     <div class="error-state" role="alert">
       <p>{{ error() }}</p>

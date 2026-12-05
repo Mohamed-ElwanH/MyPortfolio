@@ -1,18 +1,25 @@
 <main>
-  @if (loading()) {
-    <section class="container">
-      <p class="loading-text" role="status">Loading profile...</p>
-    </section>
-  } @else if (error()) {
-    <section class="container">
-      <div class="error-state" role="alert">
-        <p>{{ error() }}</p>
-        <button class="btn btn--ghost btn--small" (click)="retry()">Retry</button>
-      </div>
-    </section>
-  } @else {
-    <app-hero-section [aboutData]="aboutData()"></app-hero-section>
-  }
+  <div [attr.aria-busy]="loading()">
+    @if (loading()) {
+      <section class="container" aria-hidden="true">
+        <div class="skeleton skeleton--title"></div>
+        <div class="skeleton-stack">
+          <div class="skeleton skeleton--text"></div>
+          <div class="skeleton skeleton--text" style="width: 85%"></div>
+          <div class="skeleton skeleton--text" style="width: 70%"></div>
+        </div>
+      </section>
+    } @else if (error()) {
+      <section class="container">
+        <div class="error-state" role="alert">
+          <p>{{ error() }}</p>
+          <button class="btn btn--ghost btn--small" (click)="retry()">Retry</button>
+        </div>
+      </section>
+    } @else {
+      <app-hero-section [aboutData]="aboutData()"></app-hero-section>
+    }
+  </div>
 
   <app-contact-form [aboutData]="aboutData()"></app-contact-form>
 </main>

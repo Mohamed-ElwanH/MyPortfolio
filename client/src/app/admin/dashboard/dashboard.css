@@ -1,32 +1,15 @@
-.admin-dashboard {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-5);
-}
-
-.admin-panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: var(--sp-5);
-}
-
 /* --------------------------------- Stats --------------------------------- */
 .stat-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: var(--sp-4);
 }
 
-.stat-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: var(--sp-5);
-}
-
 .stat-card__label {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--text-faint);
   margin-bottom: var(--sp-1);
 }
@@ -44,21 +27,20 @@
 }
 
 /* ------------------------------- Messages -------------------------------- */
-.admin-panel__title {
-  font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-faint);
-}
-
-.admin-panel__header {
+.admin-messages__header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+}
+
+.admin-messages__header .admin-section-title {
+  margin-bottom: 0;
+}
+
+.admin-messages > .error-state {
   margin-bottom: var(--sp-4);
 }
 
@@ -74,24 +56,14 @@
   background: var(--accent-soft);
 }
 
-.admin-panel > .error-state {
-  margin-bottom: var(--sp-4);
-}
-
-.message-row {
-  padding: var(--sp-4);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--bg);
-}
-
-.message-row + .message-row {
-  margin-top: var(--sp-3);
+.messages-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
 }
 
 .message-row.is-unread {
   border-left: 3px solid var(--accent);
-  background: var(--surface);
 }
 
 .message-row__top {
@@ -156,28 +128,10 @@
   color: var(--danger);
 }
 
-/* -------------------------------- States --------------------------------- */
-.loading-text,
-.empty-state {
-  color: var(--text-muted);
-}
-
-.error-state {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--sp-3);
-  color: var(--danger);
-}
-
 /* ------------------------------- Responsive ------------------------------ */
 @media (max-width: 720px) {
-  .admin-panel {
-    padding: var(--sp-4);
-  }
-
-  .message-row {
-    padding: var(--sp-3);
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .message-row__top {
@@ -188,5 +142,11 @@
 
   .message-row__date {
     margin-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .stat-grid {
+    grid-template-columns: 1fr;
   }
 }

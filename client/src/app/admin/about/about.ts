@@ -19,10 +19,12 @@ export class About implements OnInit {
   readonly loadError = signal<string | null>(null);
   readonly saving = signal(false);
   readonly saveStatus = signal<{ type: 'success' | 'error'; text: string } | null>(null);
+  readonly photoPreviewError = signal(false);
 
   readonly form = new FormGroup({
     fullName: new FormControl('', [Validators.required, Validators.minLength(6)]),
     title: new FormControl('', [Validators.required]),
+    photoURL: new FormControl('', [UrlValidator.ValidUrl()]),
     location: new FormControl('', [Validators.required]),
     availability: new FormControl('', [Validators.required]),
     email: new FormControl('', [Validators.required, Validators.email]),
@@ -50,6 +52,20 @@ export class About implements OnInit {
       this.form.reset();
     }
     this.saveStatus.set(null);
+    this.photoPreviewError.set(false);
+  }
+
+  onPhotoError(): void {
+    this.photoPreviewError.set(true);
+  }
+
+  get photoURL(): string {
+    return this.form.get('photoURL')?.value ?? '';
+  }
+
+  get photoURLValid(): boolean {
+    const control = this.form.get('photoURL');
+    return !!(control && control.valid && control.value && !this.photoPreviewError());
   }
 
   onSubmit(): void {
@@ -68,6 +84,7 @@ export class About implements OnInit {
     const payload: AboutUpdate = {
       fullName: raw.fullName.trim(),
       title: raw.title.trim(),
+      photoURL: raw.photoURL?.trim(),
       location: raw.location.trim(),
       availability: raw.availability.trim(),
       email: raw.email.trim(),
