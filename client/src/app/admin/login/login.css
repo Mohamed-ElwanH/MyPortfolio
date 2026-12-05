@@ -53,6 +53,9 @@
 
 .form-row input:focus {
   border-color: var(--accent);
-  outline: none;
   background: var(--surface);
+}
+
+.form-row input:focus-visible {
+  outline: 2px solid var(--accent);
 }

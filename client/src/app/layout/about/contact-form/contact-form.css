@@ -144,8 +144,13 @@
 .form-row textarea:focus,
 .form-row select:focus {
   border-color: var(--accent);
-  outline: none;
   background: var(--surface);
+}
+
+.form-row input:focus-visible,
+.form-row textarea:focus-visible,
+.form-row select:focus-visible {
+  outline: 2px solid var(--accent);
 }
 
 .form-row textarea {
@@ -169,22 +174,6 @@
 .form-status.is-error {
   color: var(--danger);
   display: block;
-}
-
-.btn--primary {
-  background: var(--accent);
-  color: #ffffff;
-  border: none;
-  padding: 12px 22px;
-  font-size: 0.92rem;
-  font-weight: 500;
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: background var(--transition);
-}
-
-.btn--primary:hover {
-  background: var(--accent-strong);
 }
 
 .btn--block {

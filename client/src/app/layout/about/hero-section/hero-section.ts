@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnChanges, SimpleChanges, signal } from '@angular/core';
 import { IAboutAPI } from '../../../core/models/about.model';
 import { RouterLink } from "@angular/router";
 
@@ -8,8 +8,17 @@ import { RouterLink } from "@angular/router";
   templateUrl: './hero-section.html',
   styleUrl: './hero-section.css',
 })
-export class HeroSection {
+export class HeroSection implements OnChanges {
   @Input() aboutData: IAboutAPI | null = null;
+
+  // Set when the photo <img> fails to load; the initials circle shows instead.
+  readonly photoFailed = signal(false);
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['aboutData']) {
+      this.photoFailed.set(false);
+    }
+  }
 
   scrollToContact(event: Event): void {
     event.preventDefault();

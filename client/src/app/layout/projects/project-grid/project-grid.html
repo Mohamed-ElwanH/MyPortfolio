@@ -34,7 +34,7 @@
             <h3 class="project-card__title">{{ project.title }}</h3>
             <p class="project-card__desc">{{ project.desc }}</p>
             <ul class="tag-list">
-              @for (tag of getTags(project); track tag) {
+              @for (tag of getTags(project); track $index) {
                 <li class="tag">
                   {{ tag }}
                 </li>

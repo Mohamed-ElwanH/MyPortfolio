@@ -27,7 +27,7 @@
   --accent-strong: #2c4552;
   --accent-soft: rgba(60, 90, 107, 0.1);
 
-  --accent-2: #ad8a45;
+  --accent-2: #85692c;
   --accent-2-soft: rgba(173, 138, 69, 0.14);
 
   --success: #4f7a52;
@@ -238,7 +238,7 @@ label {
 .link-arrow::after { content: ' →'; }
 .link-arrow:hover { color: var(--accent); border-color: var(--accent); }
 input.ng-invalid.ng-touched {
-  border: solid 4px var(--danger);
+  border-color: var(--danger);
 }
 .msg {
   margin-top: 4px;

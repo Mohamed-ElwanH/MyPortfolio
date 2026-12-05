@@ -32,11 +32,12 @@
       </ul>
     </div>
     <div class="hero__portrait">
-      @if (isSafeUrl(aboutData?.photoURL) && aboutData) {
+      @if (isSafeUrl(aboutData?.photoURL) && aboutData && !photoFailed()) {
         <img
           [src]="aboutData.photoURL"
           [alt]="aboutData.fullName + ' photo'"
           class="hero__photo"
+          (error)="photoFailed.set(true)"
         />
       } @else {
         <div class="hero__initials">
