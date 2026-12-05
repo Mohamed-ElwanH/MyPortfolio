@@ -2,6 +2,9 @@
 
 Angular 22 + Express 5 + MongoDB portfolio template with an admin panel.
 
+<img width="1445" height="910" alt="image" src="https://github.com/user-attachments/assets/340ab025-2c7e-446f-8ab4-367efc38a54c" />
+
+
 ## Features
 
 - Public pages: Home, About, Skills, Projects, Education
