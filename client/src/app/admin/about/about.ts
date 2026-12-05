@@ -20,6 +20,9 @@ export class About implements OnInit {
   readonly saving = signal(false);
   readonly saveStatus = signal<{ type: 'success' | 'error'; text: string } | null>(null);
   readonly photoPreviewError = signal(false);
+  // True while no About record exists on the server (GET /about returned 404);
+  // the form then acts as a create form.
+  readonly isNew = signal(false);
 
   readonly form = new FormGroup({
     fullName: new FormControl('', [Validators.required, Validators.minLength(6)]),
@@ -52,10 +55,10 @@ export class About implements OnInit {
   }
 
   discard(): void {
-    if (this.loaded) {
-      this.form.patchValue(this.loaded);
-    } else {
+    if (this.isNew() || !this.loaded) {
       this.form.reset();
+    } else {
+      this.form.patchValue(this.loaded);
     }
     this.saveStatus.set(null);
     this.photoPreviewError.set(false);
@@ -106,6 +109,7 @@ export class About implements OnInit {
       .subscribe({
         next: (data) => {
           this.loaded = data;
+          this.isNew.set(false);
           this.form.patchValue(data);
           this.saveStatus.set({ type: 'success', text: 'Changes saved.' });
           this.saving.set(false);
@@ -130,12 +134,22 @@ export class About implements OnInit {
       .subscribe({
         next: (data) => {
           this.loaded = data ?? null;
+          this.isNew.set(false);
           if (this.loaded) {
             this.form.patchValue(this.loaded);
           }
           this.loading.set(false);
         },
         error: (e) => {
+          // 404 means the singleton About record does not exist yet; show an
+          // empty form instead of an error.
+          if (e?.status === 404) {
+            this.loaded = null;
+            this.isNew.set(true);
+            this.form.reset();
+            this.loading.set(false);
+            return;
+          }
           const errorMsg = e?.error?.error || 'Failed to load profile. Please try again.';
           this.loadError.set(errorMsg);
           this.loading.set(false);

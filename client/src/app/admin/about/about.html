@@ -14,6 +14,9 @@
       <button type="button" class="btn btn--ghost btn--small" (click)="retry()">Retry</button>
     </div>
   } @else {
+    @if (isNew()) {
+      <p class="empty-state">No About info yet. Fill in the form and save to create it.</p>
+    }
     <form class="about-form admin-card" (ngSubmit)="onSubmit()" [formGroup]="form" novalidate>
       <div class="admin-form-grid">
         <div class="admin-field admin-field--full">
