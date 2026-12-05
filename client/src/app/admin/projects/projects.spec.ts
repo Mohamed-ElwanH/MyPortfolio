@@ -84,6 +84,22 @@ describe('Projects', () => {
     req.flush(body);
   });
 
+  it('keeps each rendered card bound to its own form group after a drop', () => {
+    component.retry();
+    httpCtrl.expectOne(`${environment.apiUrl}/projects`).flush(entries);
+
+    component.onDragStart(fakeDragEvent(), 0);
+    component.onDrop(fakeDragEvent(), 1);
+    httpCtrl
+      .expectOne(`${environment.apiUrl}/projects/reorder`)
+      .flush([entries[1], entries[0]]);
+    fixture.detectChanges();
+
+    const titleInputs = fixture.nativeElement.querySelectorAll('input[formcontrolname="title"]');
+    expect(titleInputs[0].value).toBe('B');
+    expect(titleInputs[1].value).toBe('A');
+  });
+
   it('restores the previous order when the reorder call fails', () => {
     component.retry();
     httpCtrl.expectOne(`${environment.apiUrl}/projects`).flush(entries);

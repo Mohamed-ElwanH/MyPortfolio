@@ -24,7 +24,7 @@
   } @else {
     <form class="projects-form" (ngSubmit)="onSubmit()" [formGroup]="form" novalidate>
       <div formArrayName="projects" class="entry-list">
-        @for (project of projects.controls; track $index; let i = $index) {
+        @for (project of projects.controls; track project; let i = $index) {
           <div
             class="entry admin-card"
             [formGroupName]="i"
